@@ -1,0 +1,3092 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Dictation Box — offline bilingual dictation prompter for Chinese and English spelling tests with slow double reading, Tianzige grids, mistake notebook and link sharing.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dictation Box">
+  <meta property="og:description" content="Offline bilingual dictation prompter for Chinese & English spelling practice. Slow double reading, adjustable countdown, giant Kaiti answer grids and one-tap link sharing.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dictation Box">
+  <title>Dictation Box</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f6f3eb;
+  --surface: #fffdf7;
+  --surface-alt: #f0ece1;
+  --ink: #24302a;
+  --ink-soft: #546058;
+  --accent: #2f5b4a;
+  --accent-ink: #faf8f2;
+  --vermilion: #a8492e;
+  --vermilion-bg: #fcf1ed;
+  --line: #d9d4c6;
+  --grid-line: #dfd5be;
+  --grid-rule: #d59a86;
+  --radius: 14px;
+  --tap-min: 44px;
+  --top-gap: 40px;
+  --font-ui: system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  --font-kai: 'BiauKai', 'DFKai-SB', 'TW-Kai', 'Kaiti TC', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+  font: 100%/1.5 var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+}
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(32px, 5svh, 56px); }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 18px; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+    max(14px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+main {
+  width: min(100%, 54rem);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.crash-banner {
+  width: min(100%, 54rem);
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--vermilion-bg);
+  border: 1px solid var(--vermilion);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.92rem;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+#appTitle {
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.meta-line {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+  white-space: nowrap;
+}
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Base interactive controls */
+button, select, input[type="text"], #offline {
+  font: inherit;
+  color: inherit;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+button:hover:not(:disabled), #offline:hover { filter: brightness(0.96); }
+button:active:not(:disabled) { filter: brightness(0.9); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: 11rem;
+  white-space: nowrap;
+  font-size: 0.94rem;
+  padding-inline: 10px;
+  border-color: var(--line);
+  background: var(--surface);
+}
+#help {
+  font-weight: 700;
+  font-size: 1rem;
+  border-color: var(--line);
+  background: var(--surface);
+  padding: 0;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Shared notice bar */
+.shared-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #edf2ee;
+  border: 1px solid #b9c9be;
+  font-size: 0.92rem;
+}
+.shared-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.shared-actions button {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.88rem;
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+/* Panels */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(14px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Setup view */
+.setup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.count-badge {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip-btn {
+  min-height: 38px;
+  min-width: auto;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.chip-subtle {
+  color: var(--ink-soft);
+  margin-inline-start: auto;
+}
+
+textarea#wordInput {
+  width: 100%;
+  min-height: 180px;
+  resize: vertical;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fdfbf5;
+  color: var(--ink);
+  font: 1.05rem/1.75 var(--font-ui);
+  letter-spacing: 0.01em;
+}
+textarea#wordInput:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+.control-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.stepper-label {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.stepper-controls {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 2px;
+}
+.stepper-controls button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0;
+  background: transparent;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.stepper-controls output {
+  min-width: 3.4rem;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.toggle-pill[aria-pressed="true"] {
+  background: #e7efe9;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.engine-status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  min-height: 1.3em;
+}
+.engine-status.is-fallback {
+  color: var(--vermilion);
+}
+
+.primary-actions {
+  display: flex;
+}
+.btn-primary {
+  width: 100%;
+  min-height: 54px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-vermilion {
+  background: var(--vermilion);
+  color: #fffaf7;
+}
+.secondary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--surface-alt);
+  border-color: var(--line);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.btn-mistake:not(:disabled) {
+  color: var(--vermilion);
+  border-color: #deb8ab;
+  background: var(--vermilion-bg);
+}
+
+.fallback-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+.fallback-copy-row {
+  display: flex;
+  gap: 8px;
+}
+.fallback-copy-row input {
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+  background: var(--surface);
+  border-color: var(--line);
+  font-size: 0.86rem;
+}
+
+/* Exam view */
+.view-exam {
+  justify-content: space-between;
+  min-height: min(68dvh, 34rem);
+}
+.exam-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.exam-progress {
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.mode-badge {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.text-btn {
+  min-height: 40px;
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-color: var(--line);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 260ms ease;
+}
+
+.dial-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 0;
+  flex: 1;
+}
+.dial-ring {
+  position: relative;
+  width: clamp(190px, 46vmin, 250px);
+  height: clamp(190px, 46vmin, 250px);
+  display: grid;
+  place-items: center;
+}
+.dial-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.dial-bg {
+  fill: none;
+  stroke: var(--surface-alt);
+  stroke-width: 10;
+}
+.dial-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 552.92;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 140ms linear, stroke 180ms ease;
+}
+.dial-ring.is-speaking .dial-fg {
+  stroke: var(--vermilion);
+}
+.dial-ring.is-beat::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--vermilion);
+  opacity: 0.55;
+  animation: beatPulse 0.6s ease-out;
+  pointer-events: none;
+}
+@keyframes beatPulse {
+  from { transform: scale(0.94); opacity: 0.8; }
+  to { transform: scale(1.06); opacity: 0; }
+}
+
+.dial-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  z-index: 1;
+}
+.exam-phase {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  min-height: 1.3em;
+}
+.exam-timer {
+  font-size: clamp(3rem, 11vmin, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 2.2ch;
+}
+.exam-subnote {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  min-height: 1.2em;
+}
+
+.clue-card {
+  width: min(100%, 30rem);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fdfbf5;
+  border: 1px dashed var(--line);
+  text-align: center;
+}
+.clue-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.clue-text {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.exam-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.btn-ctl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 52px;
+  padding: 8px 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-color: var(--line);
+  background: var(--surface-alt);
+  white-space: nowrap;
+}
+.btn-ctl-main {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+/* Review view */
+.review-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.score-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.score-item {
+  background: #fdfbf5;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.score-item span {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.score-item strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.score-ok strong { color: var(--accent); }
+.score-wrong strong { color: var(--vermilion); }
+
+.all-right {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #edf2ee;
+  border: 1px solid #b9c9be;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.answer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #fffdf7;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.answer-card.is-wrong {
+  border-color: var(--vermilion);
+  background: var(--vermilion-bg);
+}
+
+.answer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-index {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.card-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-speak {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-alt);
+  border-color: var(--line);
+}
+.mark-btn {
+  min-width: 44px;
+  min-height: 38px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+.answer-card.is-wrong .mark-btn {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  color: #fffaf7;
+}
+
+.card-main-btn {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 64px;
+  padding: 2px 0;
+  border-radius: 8px;
+}
+.card-main-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tianzige (Chinese calligraphy square grid) */
+.tianzige-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.tianzi-cell {
+  width: clamp(56px, 14vw, 76px);
+  height: clamp(56px, 14vw, 76px);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-kai);
+  font-size: clamp(2.1rem, 8.5vw, 3.1rem);
+  line-height: 1;
+  color: var(--ink);
+  border: 1.5px solid #c9927f;
+  border-radius: 4px;
+  background-color: #fffef9;
+  background-image:
+    repeating-linear-gradient(to right, var(--grid-line) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(to bottom, var(--grid-line) 0 4px, transparent 4px 8px);
+  background-position: 50% 50%, 50% 50%;
+  background-size: 100% 1px, 1px 100%;
+  background-repeat: no-repeat;
+  user-select: text;
+}
+.answer-card.is-wrong .tianzi-cell {
+  border-color: var(--vermilion);
+  color: #7d2f1a;
+}
+
+/* English four-line writing rule */
+.en-ruled {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px 10px 10px;
+  font-family: var(--font-ui);
+  font-size: clamp(1.75rem, 6vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: text;
+  background-color: #fffef9;
+  border-radius: 6px;
+  background-image:
+    linear-gradient(to bottom, #d6cebc 0, #d6cebc 1px, transparent 1px),
+    repeating-linear-gradient(to right, #dfd6c3 0 5px, transparent 5px 10px),
+    linear-gradient(to bottom, var(--grid-rule) 0, var(--grid-rule) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, #d6cebc 0, #d6cebc 1px, transparent 1px);
+  background-position: 0 22%, 0 48%, 0 74%, 0 92%;
+  background-size: 100% 1px, 100% 1px, 100% 1.5px, 100% 1px;
+  background-repeat: no-repeat;
+}
+.answer-card.is-wrong .en-ruled {
+  color: #7d2f1a;
+}
+
+.card-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.review-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+/* Toast (never shifts layout) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: min(92vw, 24rem);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fffdf7;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(36, 48, 42, 0.22);
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Dialog */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: rgba(36, 48, 42, 0.32); }
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+h2 { margin: 0; font-size: 1.2rem; }
+h3 { margin: 1.1rem 0 0.45rem; font-size: 0.98rem; }
+p { margin: 0.3rem 0 0.7rem; font-size: 0.93rem; line-height: 1.55; }
+
+.pref-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  min-height: 44px;
+}
+.pref-row label {
+  font-size: 0.92rem;
+  flex: 1;
+}
+.pref-row select {
+  min-width: 112px;
+  max-width: 58%;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  background: #fdfbf5;
+  font-size: 0.9rem;
+}
+.pref-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.pref-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pref-buttons button {
+  flex: 1 0 auto;
+  min-height: 42px;
+  font-size: 0.88rem;
+  border-color: var(--line);
+  background: var(--surface-alt);
+}
+.undo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #edf2ee;
+  margin-top: 8px;
+}
+.undo-row button {
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.guide-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+
+#update[hidden] { display: none; }
+#update {
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border-color: var(--line);
+  overflow-wrap: anywhere;
+}
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.92rem; }
+#offline {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  border-color: var(--line);
+  overflow-wrap: anywhere;
+}
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.92rem; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+#pastVersions a, #allVersions {
+  display: flex; align-items: center; justify-content: center;
+  color: inherit; background: var(--surface-alt); text-decoration: none;
+  padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px;
+  border: 1px solid var(--line);
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#allVersions { width: 100%; margin-top: 4px; }
+#versions [hidden] { display: none; }
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.82rem; }
+
+@media (max-width: 560px) {
+  .secondary-actions { grid-template-columns: 1fr; }
+  .exam-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .score-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .control-strip { flex-direction: column; align-items: stretch; }
+  .stepper { justify-content: space-between; }
+  .toggle-pill { justify-content: center; }
+  .top-controls { width: 100%; justify-content: space-between; }
+  #language { flex: 1; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div id="crashBanner" class="crash-banner" role="alert" hidden>
+    <span data-text="crashNotice">Something went wrong.</span>
+    <button id="crashReload" type="button" data-text="crashReload">Reload</button>
+    <button id="crashReset" type="button" data-text="crashReset">Reset data</button>
+  </div>
+
+  <main>
+    <header class="topbar">
+      <div class="brand-line">
+        <strong id="appTitle" data-text="appTitle">Dictation Box</strong>
+        <span class="meta-line" dir="ltr"><span id="version">v001</span> · Beta by TaiOne</span>
+      </div>
+      <div class="top-controls">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="sharedBanner" class="shared-banner" role="status" hidden>
+      <span id="sharedLabel"></span>
+      <div class="shared-actions">
+        <button id="saveShared" type="button" data-text="saveShared">Save to my list</button>
+        <button id="dismissShared" type="button" data-text="backToMine">Back to my list</button>
+      </div>
+    </div>
+
+    <!-- Setup View -->
+    <section id="viewSetup" class="panel view-setup" aria-labelledby="setupHeading">
+      <div class="setup-head">
+        <div>
+          <h1 id="setupHeading" data-text="setupHeading">Word list</h1>
+          <p class="subtitle" data-text="setupHint">One word per line. Add a sentence or clue after “｜” to avoid homophones.</p>
+        </div>
+        <span id="wordCountBadge" class="count-badge" aria-live="polite">0</span>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Presets">
+        <button id="presetZh" type="button" class="chip-btn" data-text="presetZh">Chinese sample</button>
+        <button id="presetEn" type="button" class="chip-btn" data-text="presetEn">English sample</button>
+        <button id="presetMix" type="button" class="chip-btn" data-text="presetMix">Bilingual sample</button>
+        <button id="clearList" type="button" class="chip-btn chip-subtle" data-text="clear">Clear</button>
+      </div>
+
+      <label class="sr-only" for="wordInput" data-text="wordInputLabel">Words and clues</label>
+      <textarea id="wordInput" rows="7" spellcheck="false" autocomplete="off"
+        placeholder="銀行｜爸爸去銀行領錢&#10;長短｜這條繩子的長短剛剛好&#10;apple｜蘋果"></textarea>
+
+      <div class="control-strip">
+        <div class="stepper" role="group" aria-labelledby="intervalLabel">
+          <span id="intervalLabel" class="stepper-label" data-text="intervalLabel">Write time</span>
+          <div class="stepper-controls">
+            <button id="intervalMinus" type="button" aria-label="Decrease write time">−</button>
+            <output id="intervalValue" dir="ltr">10s</output>
+            <button id="intervalPlus" type="button" aria-label="Increase write time">+</button>
+          </div>
+        </div>
+
+        <button id="orderToggle" type="button" class="toggle-pill" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h11l-3-3M20 17H9l3 3"/>
+          </svg>
+          <span id="orderText" data-text="orderSeq">In order</span>
+        </button>
+      </div>
+
+      <p id="engineStatus" class="engine-status" role="status"></p>
+
+      <div class="primary-actions">
+        <button id="startExam" type="button" class="btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5v14l11-7z"/>
+          </svg>
+          <span data-text="startExam">Start dictation</span>
+        </button>
+      </div>
+
+      <div class="secondary-actions">
+        <button id="shareSetup" type="button" class="btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>
+          </svg>
+          <span data-text="shareList">Share link</span>
+        </button>
+        <button id="reviewMistakes" type="button" class="btn-secondary btn-mistake" disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 8v4m0 4h.01"/>
+          </svg>
+          <span id="mistakeBtnLabel">Mistakes (0)</span>
+        </button>
+      </div>
+
+      <div id="fallbackCopyBox" class="fallback-copy" hidden>
+        <label for="fallbackCopyInput" data-text="copyManualHint">Copy this link manually:</label>
+        <div class="fallback-copy-row">
+          <input id="fallbackCopyInput" type="text" readonly>
+          <button id="closeFallbackCopy" type="button" data-text="close">Close</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam View -->
+    <section id="viewExam" class="panel view-exam" hidden aria-live="polite">
+      <div class="exam-top">
+        <span id="examProgress" class="exam-progress" dir="ltr">1 / 1</span>
+        <span id="examModeBadge" class="mode-badge"></span>
+        <button id="finishEarly" type="button" class="text-btn" data-text="finishEarly">Check answers</button>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+
+      <div class="dial-stage">
+        <div id="beatRing" class="dial-ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="dial-bg" cx="100" cy="100" r="88"/>
+            <circle id="dialProgress" class="dial-fg" cx="100" cy="100" r="88"/>
+          </svg>
+          <div class="dial-core">
+            <span id="examPhase" class="exam-phase"></span>
+            <output id="examTimer" class="exam-timer" dir="ltr">10</output>
+            <span id="examSubnote" class="exam-subnote"></span>
+          </div>
+        </div>
+
+        <div id="examClueCard" class="clue-card" hidden>
+          <span class="clue-label" data-text="clueLabel">Clue</span>
+          <p id="examClueText" class="clue-text"></p>
+        </div>
+      </div>
+
+      <div class="exam-controls">
+        <button id="prevWord" type="button" class="btn-ctl" aria-label="Previous">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6"/>
+          </svg>
+          <span data-text="prevWord">Prev</span>
+        </button>
+        <button id="pauseToggle" type="button" class="btn-ctl btn-ctl-main">
+          <svg id="pauseIcon" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 6h3v12H8zM13 6h3v12h-3z"/>
+          </svg>
+          <span id="pauseText" data-text="pause">Pause</span>
+        </button>
+        <button id="repeatWord" type="button" class="btn-ctl">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 0 2.3-5.6L4 9M4 4v5h5"/>
+          </svg>
+          <span data-text="repeat">Repeat</span>
+        </button>
+        <button id="nextWord" type="button" class="btn-ctl">
+          <span data-text="nextWord">Next</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Review View -->
+    <section id="viewReview" class="panel view-review" hidden aria-labelledby="reviewHeading">
+      <div class="review-head">
+        <div>
+          <h1 id="reviewHeading" data-text="reviewHeading">Answer check</h1>
+          <p class="subtitle" data-text="reviewHint">Tap any missed item to circle it in red and save it to your mistake list.</p>
+        </div>
+        <div class="score-strip" dir="ltr">
+          <div class="score-item">
+            <span data-text="scoreTotal">Total</span>
+            <strong id="scoreTotal">0</strong>
+          </div>
+          <div class="score-item score-ok">
+            <span data-text="scoreRight">Correct</span>
+            <strong id="scoreRight">0</strong>
+          </div>
+          <div class="score-item score-wrong">
+            <span data-text="scoreWrong">Review</span>
+            <strong id="scoreWrong">0</strong>
+          </div>
+          <div class="score-item">
+            <span data-text="scoreRate">Score</span>
+            <strong id="scoreRate">0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="allRightBanner" class="all-right" hidden data-text="allRight">Every item checked clean. Well done!</div>
+
+      <div id="answerGrid" class="answer-grid" role="list"></div>
+
+      <div class="review-actions">
+        <button id="retryMistakes" type="button" class="btn-primary btn-vermilion" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 0 2.3-5.6L4 9M4 4v5h5"/>
+          </svg>
+          <span id="retryMistakesLabel">Retry mistakes (0)</span>
+        </button>
+        <button id="shareReview" type="button" class="btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>
+          </svg>
+          <span data-text="shareList">Share link</span>
+        </button>
+        <button id="restartExam" type="button" class="btn-secondary">
+          <span data-text="restartExam">Dictate again</span>
+        </button>
+        <button id="backSetup" type="button" class="btn-secondary">
+          <span data-text="backSetup">Edit list</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="submit" aria-label="Close">×</button>
+    </form>
+
+    <div class="pref-section">
+      <h3 data-text="prefsTitle">Preferences</h3>
+      <div class="pref-row">
+        <label for="prefRepeats" data-text="prefRepeats">Read count</label>
+        <select id="prefRepeats">
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+          <option value="3">3×</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <label for="prefRateZh" data-text="prefRateZh">Chinese speed</label>
+        <select id="prefRateZh">
+          <option value="0.65">0.65×</option>
+          <option value="0.75">0.75×</option>
+          <option value="0.85">0.85×</option>
+          <option value="1">1.0×</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <label for="prefRateEn" data-text="prefRateEn">English speed</label>
+        <select id="prefRateEn">
+          <option value="0.7">0.70×</option>
+          <option value="0.8">0.80×</option>
+          <option value="0.9">0.90×</option>
+          <option value="1">1.0×</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <label for="prefSound" data-text="prefSound">Chime cues</label>
+        <input id="prefSound" type="checkbox" checked>
+      </div>
+      <div class="pref-row">
+        <label for="prefBeatOnly" data-text="prefBeatOnly">Silent beat mode</label>
+        <input id="prefBeatOnly" type="checkbox">
+      </div>
+      <div class="pref-row">
+        <label for="prefVoiceZh" data-text="prefVoiceZh">Chinese voice</label>
+        <select id="prefVoiceZh"></select>
+      </div>
+      <div class="pref-row">
+        <label for="prefVoiceEn" data-text="prefVoiceEn">English voice</label>
+        <select id="prefVoiceEn"></select>
+      </div>
+      <div class="pref-buttons">
+        <button id="testAudio" type="button" data-text="testAudio">Test voice &amp; chime</button>
+        <button id="clearMistakes" type="button" data-text="clearMistakes">Clear mistake list</button>
+      </div>
+      <p id="undoRow" class="undo-row" hidden>
+        <span data-text="undoCleared">Mistake list cleared.</span>
+        <button id="undoClear" type="button" data-text="undo">Undo</button>
+      </p>
+    </div>
+
+    <div class="guide-section">
+      <h3 data-text="howToTitle">How it works</h3>
+      <p data-text="howToFormat"></p>
+      <p data-text="howToBeat"></p>
+      <p data-text="howToKeys"></p>
+      <p data-text="howToPrivacy"></p>
+      <p data-text="howToScreen"></p>
+    </div>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore more apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=dictation-box&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+const baseEn = {
+  "name": "English",
+  "appTitle": "Dictation Box",
+  "pastTitle": "Version history",
+  "pastCurrent": "Current version",
+  "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+  "openPast": "Open",
+  "savePast": "Download",
+  "pastAll": "Show all versions",
+  "pastLoading": "Loading…",
+  "pastEmpty": "No earlier versions available.",
+  "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+  "language": "Language",
+  "auto": "Automatic",
+  "help": "Help",
+  "close": "Close",
+  "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+  "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+  "download": "Download offline HTML",
+  "browserUpdates": "Your browser checks for updates when you open this page.",
+  "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+  "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+  "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+  "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+  "moreApps": "Explore more apps by TaiOne ↗",
+  "feedback": "Report issue / suggestion / wish",
+  "clear": "Clear",
+  "checkUpdate": "Check for updates and install",
+  "checking": "Checking…",
+  "latest": "Already up to date.",
+  "updated": "Update saved. It will apply next time you open the app.",
+  "updateFailed": "Update failed. Try again when online.",
+  "crashNotice": "Something went wrong.",
+  "crashReload": "Reload",
+  "crashReset": "Reset data",
+  "setupHeading": "Word list",
+  "setupHint": "One word per line. Add a sentence or clue after “｜” to avoid homophones.",
+  "wordInputLabel": "Words and clues",
+  "presetZh": "Chinese sample",
+  "presetEn": "English sample",
+  "presetMix": "Bilingual sample",
+  "intervalLabel": "Write time",
+  "orderSeq": "In order",
+  "orderShuffle": "Shuffle",
+  "startExam": "Start dictation",
+  "shareList": "Share link",
+  "copyManualHint": "Copy this link manually:",
+  "saveShared": "Save to my list",
+  "backToMine": "Back to my list",
+  "finishEarly": "Check answers",
+  "clueLabel": "Clue",
+  "prevWord": "Prev",
+  "pause": "Pause",
+  "resume": "Resume",
+  "repeat": "Repeat",
+  "nextWord": "Next",
+  "reviewHeading": "Answer check",
+  "reviewHint": "Tap any missed item to circle it in red and save it to your mistake list.",
+  "scoreTotal": "Total",
+  "scoreRight": "Correct",
+  "scoreWrong": "Review",
+  "scoreRate": "Score",
+  "allRight": "Every item checked clean. Well done!",
+  "restartExam": "Dictate again",
+  "backSetup": "Edit list",
+  "prefsTitle": "Preferences",
+  "prefRepeats": "Read count",
+  "prefRateZh": "Chinese speed",
+  "prefRateEn": "English speed",
+  "prefSound": "Chime cues",
+  "prefBeatOnly": "Silent beat mode",
+  "prefVoiceZh": "Chinese voice",
+  "prefVoiceEn": "English voice",
+  "testAudio": "Test voice & chime",
+  "clearMistakes": "Clear mistake list",
+  "undoCleared": "Mistake list cleared.",
+  "undo": "Undo",
+  "howToTitle": "How it works",
+  "howToFormat": "Write one item per line. Use “｜” or “|” to attach a context sentence or clue. Matching words in the clue are masked during dictation.",
+  "howToBeat": "Each item is read slowly twice with a gentle chime and an adjustable writing countdown. Without a local voice engine, it switches to silent beat cues.",
+  "howToKeys": "Shortcuts during dictation: Space pauses, R repeats, ← / → jumps between items, Esc closes Help.",
+  "howToPrivacy": "Your lists and mistake notebook stay on this device. Shared lists are encoded only in the URL hash (#q=...) and never sent to any server.",
+  "howToScreen": "Keep the screen awake and turn off silent mode when using sound. Locking the screen or switching apps may pause speech playback."
+};
+
+const dictZhTW = {
+  "name": "繁體中文",
+  "appTitle": "國英聽寫考官",
+  "pastTitle": "歷史版本",
+  "pastCurrent": "目前版本",
+  "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+  "openPast": "開啟",
+  "savePast": "下載",
+  "pastAll": "顯示全部版本",
+  "pastLoading": "載入中…",
+  "pastEmpty": "目前沒有可用的舊版。",
+  "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+  "language": "語言",
+  "auto": "自動偵測",
+  "help": "使用說明",
+  "close": "關閉",
+  "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+  "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+  "download": "下載離線版 HTML",
+  "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+  "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+  "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+  "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+  "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+  "moreApps": "查看 TaiOne 的其他應用程式 ↗",
+  "feedback": "回報問題／建議／敲碗",
+  "clear": "清空",
+  "checkUpdate": "檢查更新並安裝",
+  "checking": "檢查中…",
+  "latest": "已是最新版。",
+  "updated": "新版已下載，下次開啟時生效。",
+  "updateFailed": "更新失敗，請確認連線後再試。",
+  "crashNotice": "發生非預期錯誤，請重新載入或重設資料。",
+  "crashReload": "重新載入",
+  "crashReset": "重設資料",
+  "setupHeading": "聽寫題庫",
+  "setupHint": "一行一題；可在詞語後加「｜例句或提示」避免破音字與同音字混淆。",
+  "wordInputLabel": "題目與例句",
+  "presetZh": "國語圈詞範例",
+  "presetEn": "英語單字範例",
+  "presetMix": "國英混合範例",
+  "intervalLabel": "手寫間隔",
+  "orderSeq": "依序出題",
+  "orderShuffle": "隨機出題",
+  "startExam": "開始聽寫",
+  "shareList": "分享考題",
+  "copyManualHint": "請手動複製這個分享連結：",
+  "saveShared": "存為我的題庫",
+  "backToMine": "回我的題庫",
+  "finishEarly": "結束對答案",
+  "clueLabel": "例句提示",
+  "prevWord": "上一題",
+  "pause": "暫停",
+  "resume": "繼續",
+  "repeat": "重唸",
+  "nextWord": "下一題",
+  "reviewHeading": "對答案與圈錯字",
+  "reviewHint": "點錯的題目即可用紅筆圈起，自動收進錯字複考組。",
+  "scoreTotal": "題數",
+  "scoreRight": "答對",
+  "scoreWrong": "待複習",
+  "scoreRate": "正確率",
+  "allRight": "全部答對，真厲害！",
+  "restartExam": "再考一次",
+  "backSetup": "返回編輯",
+  "prefsTitle": "偏好設定",
+  "prefRepeats": "朗讀次數",
+  "prefRateZh": "中文語速",
+  "prefRateEn": "英文語速",
+  "prefSound": "提示音",
+  "prefBeatOnly": "無聲節拍模式",
+  "prefVoiceZh": "中文語音",
+  "prefVoiceEn": "英文語音",
+  "testAudio": "試聽語音與提示音",
+  "clearMistakes": "清空錯字本",
+  "undoCleared": "已清空錯字本。",
+  "undo": "復原",
+  "howToTitle": "使用方式",
+  "howToFormat": "每行輸入一題，用「｜」或「|」加上例句或提示。聽寫時提示內的目標詞語會自動遮蔽為底線，避免爆雷。",
+  "howToBeat": "每題預設慢速唸兩遍，配合清脆提示音與可調倒數秒數讓孩子紙筆手寫。裝置無語音引擎時，會自動改用無聲節拍提示模式。",
+  "howToKeys": "桌機快捷鍵：空白鍵暫停／繼續、R 重唸、←／→ 切換題目、Esc 關閉說明。",
+  "howToPrivacy": "題庫與錯字本只保存在本機。分享連結將題目編碼在網址片段（#q=...），不會上傳到任何伺服器或統計。",
+  "howToScreen": "使用語音時請關閉手機靜音模式；鎖屏或切換 App 可能會暫停朗讀。建議搭配系統「引導使用模式」或將螢幕放於桌面陪讀。"
+};
+
+const dictZhCN = {
+  "name": "简体中文",
+  "appTitle": "国英听写考官",
+  "pastTitle": "历史版本",
+  "pastCurrent": "当前版本",
+  "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
+  "openPast": "打开",
+  "savePast": "下载",
+  "pastAll": "显示全部版本",
+  "pastLoading": "正在加载…",
+  "pastEmpty": "暂无可用的旧版。",
+  "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
+  "language": "语言",
+  "auto": "自动检测",
+  "help": "使用说明",
+  "close": "关闭",
+  "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
+  "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
+  "download": "下载离线版 HTML",
+  "browserUpdates": "浏览器每次打开时自动检查并更新。",
+  "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
+  "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
+  "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
+  "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+  "moreApps": "查看 TaiOne 的其他应用 ↗",
+  "feedback": "反馈问题／建议／许愿",
+  "clear": "清空",
+  "checkUpdate": "检查更新并安装",
+  "checking": "检查中…",
+  "latest": "已是最新版。",
+  "updated": "新版已下载，下次打开时生效。",
+  "updateFailed": "更新失败，请检查网络后重试。",
+  "crashNotice": "发生错误，请重新加载或重置数据。",
+  "crashReload": "重新加载",
+  "crashReset": "重置数据",
+  "setupHeading": "听写题库",
+  "setupHint": "一行一题；可在词语后加“｜例句或提示”避免多音字与同音字混淆。",
+  "wordInputLabel": "题目与例句",
+  "presetZh": "中文示例",
+  "presetEn": "英文示例",
+  "presetMix": "中英混合示例",
+  "intervalLabel": "书写间隔",
+  "orderSeq": "顺序出题",
+  "orderShuffle": "随机出题",
+  "startExam": "开始听写",
+  "shareList": "分享考题",
+  "copyManualHint": "请手动复制此分享链接：",
+  "saveShared": "存为我的题库",
+  "backToMine": "回我的题库",
+  "finishEarly": "结束对答案",
+  "clueLabel": "例句提示",
+  "prevWord": "上一题",
+  "pause": "暂停",
+  "resume": "继续",
+  "repeat": "重读",
+  "nextWord": "下一题",
+  "reviewHeading": "核对答案与错字",
+  "reviewHint": "点击写错的题目即可红笔圈出，自动加入错字复考组。",
+  "scoreTotal": "题数",
+  "scoreRight": "答对",
+  "scoreWrong": "待复习",
+  "scoreRate": "正确率",
+  "allRight": "全部答对，真棒！",
+  "restartExam": "再考一次",
+  "backSetup": "返回编辑",
+  "prefsTitle": "偏好设置",
+  "prefRepeats": "朗读次数",
+  "prefRateZh": "中文语速",
+  "prefRateEn": "英文语速",
+  "prefSound": "提示音",
+  "prefBeatOnly": "无声节拍模式",
+  "prefVoiceZh": "中文语音",
+  "prefVoiceEn": "英文语音",
+  "testAudio": "试听语音与提示音",
+  "clearMistakes": "清空错字本",
+  "undoCleared": "已清空错字本。",
+  "undo": "撤销",
+  "howToTitle": "使用方式",
+  "howToFormat": "每行一题，用“｜”或“|”添加例句或提示。听写时提示中的目标词语会自动遮蔽为下划线。",
+  "howToBeat": "每题默认慢速读两遍，配提示音与可调倒计时方便纸笔书写。无语音引擎时自动切换无声节拍模式。",
+  "howToKeys": "快捷键：空格暂停/继续，R 重读，←/→ 切换题目，Esc 关闭说明。",
+  "howToPrivacy": "题库与错字本仅保存在本地。分享链接仅编码在网址片段（#q=...），不上传服务器。",
+  "howToScreen": "使用语音时请关闭静音模式；锁屏或切换应用可能暂停朗读。"
+};
+
+const localizedCore = {
+  "ja": {
+    "name": "日本語", "appTitle": "書き取りテスト",
+    "pastTitle": "バージョン履歴", "pastCurrent": "現在のバージョン", "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
+    "openPast": "開く", "savePast": "ダウンロード", "pastAll": "すべてのバージョンを表示", "pastLoading": "読み込み中…", "pastEmpty": "利用できる旧版はありません。", "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "language": "言語", "auto": "自動", "help": "使い方", "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。", "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
+    "download": "オフライン版 HTML を保存", "browserUpdates": "ブラウザでは開くたびに更新を確認します。", "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
+    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。", "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。", "moreApps": "TaiOne の他のアプリを見る ↗", "feedback": "不具合報告・ご提案・リクエスト",
+    "clear": "クリア", "checkUpdate": "更新を確認してインストール", "checking": "確認中…", "latest": "最新のバージョンです。", "updated": "次回起動時に新しいバージョンが適用されます。", "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "setupHeading": "問題リスト", "setupHint": "1行に1問。「｜」の後ろに例文やヒントを追加できます。", "presetZh": "中国語の例", "presetEn": "英語の例", "presetMix": "混合の例", "intervalLabel": "書く時間", "orderSeq": "順番通り", "orderShuffle": "シャッフル", "startExam": "テスト開始", "shareList": "リンクを共有", "finishEarly": "答え合わせへ", "prevWord": "前へ", "pause": "一時停止", "resume": "再開", "repeat": "もう一度", "nextWord": "次へ", "reviewHeading": "答え合わせ", "reviewHint": "間違えた項目をタップすると赤丸が付き、復習リストに入ります。", "restartExam": "もう一度テスト", "backSetup": "リスト編集"
+  },
+  "ko": {
+    "name": "한국어", "appTitle": "받아쓰기 시험기",
+    "pastTitle": "버전 기록", "pastCurrent": "현재 버전", "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
+    "openPast": "열기", "savePast": "다운로드", "pastAll": "모든 버전 표시", "pastLoading": "불러오는 중…", "pastEmpty": "사용 가능한 이전 버전이 없습니다.", "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
+    "language": "언어", "auto": "자동", "help": "도움말", "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.", "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
+    "download": "오프라인 HTML 다운로드", "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.", "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
+    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요。", "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.", "moreApps": "TaiOne의 다른 앱 보기 ↗", "feedback": "문제 신고 / 제안 / 새 앱 요청",
+    "clear": "지우기", "checkUpdate": "업데이트 확인 및 설치", "checking": "확인 중…", "latest": "최신 버전입니다.", "updated": "새 버전은 다음에 열 때 적용됩니다.", "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "setupHeading": "단어 목록", "setupHint": "한 줄에 한 문제. “｜” 뒤에 예문이나 힌트를 넣을 수 있습니다.", "startExam": "받아쓰기 시작", "shareList": "링크 공유", "finishEarly": "채점하기", "reviewHeading": "정답 확인"
+  },
+  "es": {
+    "name": "Español", "appTitle": "Dictado escolar",
+    "pastTitle": "Historial de versiones", "pastCurrent": "Versión actual", "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
+    "openPast": "Abrir", "savePast": "Descargar", "pastAll": "Ver todas las versiones", "pastLoading": "Cargando…", "pastEmpty": "No hay versiones anteriores disponibles.", "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
+    "language": "Idioma", "auto": "Automático", "help": "Ayuda", "close": "Cerrar",
+    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.", "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
+    "download": "Descargar HTML sin conexión", "browserUpdates": "El navegador busca actualizaciones al abrir la página.", "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
+    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.", "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.", "moreApps": "Ver más apps de TaiOne ↗", "feedback": "Reportar problema / sugerencia / idea",
+    "clear": "Borrar", "checkUpdate": "Buscar e instalar actualizaciones", "checking": "Buscando…", "latest": "Ya tienes la última versión.", "updated": "La actualización se aplicará la próxima vez que abras la aplicación.", "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "setupHeading": "Lista de dictado", "startExam": "Iniciar dictado", "shareList": "Compartir enlace", "finishEarly": "Corregir", "reviewHeading": "Corrección"
+  },
+  "pt": {
+    "name": "Português", "appTitle": "Ditado escolar",
+    "pastTitle": "Histórico de versões", "pastCurrent": "Versão atual", "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
+    "openPast": "Abrir", "savePast": "Baixar", "pastAll": "Ver todas as versões", "pastLoading": "Carregando…", "pastEmpty": "Não há versões anteriores disponíveis.", "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
+    "language": "Idioma", "auto": "Automático", "help": "Ajuda", "close": "Fechar",
+    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.", "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
+    "download": "Baixar HTML para uso offline", "browserUpdates": "O navegador procura atualizações ao abrir a página.", "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
+    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.", "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.", "moreApps": "Ver mais apps de TaiOne ↗", "feedback": "Relatar problema / sugestão / ideia",
+    "clear": "Limpar", "checkUpdate": "Verificar e instalar atualizações", "checking": "Verificando…", "latest": "Você já tem a versão mais recente.", "updated": "A nova versão será aplicada na próxima vez que abrir o app.", "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "setupHeading": "Lista de ditado", "startExam": "Iniciar ditado", "shareList": "Compartilhar link", "finishEarly": "Corrigir", "reviewHeading": "Correção"
+  },
+  "fr": {
+    "name": "Français", "appTitle": "Boîte à dictée",
+    "pastTitle": "Historique des versions", "pastCurrent": "Version actuelle", "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
+    "openPast": "Ouvrir", "savePast": "Télécharger", "pastAll": "Voir toutes les versions", "pastLoading": "Chargement…", "pastEmpty": "Aucune version antérieure disponible.", "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
+    "language": "Langue", "auto": "Automatique", "help": "Aide", "close": "Fermer",
+    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.", "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
+    "download": "Télécharger le fichier HTML hors ligne", "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.", "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
+    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.", "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.", "moreApps": "Autres applis de TaiOne ↗", "feedback": "Signaler un bug / suggestion / idée",
+    "clear": "Effacer", "checkUpdate": "Rechercher et installer les mises à jour", "checking": "Vérification…", "latest": "La version est à jour.", "updated": "La mise à jour s’appliquera à la prochaine ouverture.", "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "setupHeading": "Liste de dictée", "startExam": "Démarrer la dictée", "shareList": "Partager le lien", "finishEarly": "Corriger", "reviewHeading": "Correction"
+  },
+  "de": {
+    "name": "Deutsch", "appTitle": "Diktat-Trainer",
+    "pastTitle": "Versionsverlauf", "pastCurrent": "Aktuelle Version", "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen", "savePast": "Herunterladen", "pastAll": "Alle Versionen anzeigen", "pastLoading": "Wird geladen…", "pastEmpty": "Keine älteren Versionen verfügbar.", "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "language": "Sprache", "auto": "Automatisch", "help": "Hilfe", "close": "Schließen",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.", "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "HTML für die Offline-Nutzung laden", "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.", "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
+    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.", "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.", "moreApps": "Weitere Apps von TaiOne ↗", "feedback": "Problem melden / Vorschlag / Wunsch",
+    "clear": "Löschen", "checkUpdate": "Updates suchen und installieren", "checking": "Suche läuft…", "latest": "Die Version ist aktuell.", "updated": "Das Update wird beim nächsten Öffnen wirksam.", "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "setupHeading": "Diktatliste", "startExam": "Diktat starten", "shareList": "Link teilen", "finishEarly": "Antworten prüfen", "reviewHeading": "Auswertung"
+  },
+  "it": {
+    "name": "Italiano", "appTitle": "Dettato scolastico",
+    "pastTitle": "Cronologia versioni", "pastCurrent": "Versione attuale", "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
+    "openPast": "Apri", "savePast": "Scarica", "pastAll": "Mostra tutte le versioni", "pastLoading": "Caricamento…", "pastEmpty": "Nessuna versione precedente disponibile.", "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
+    "language": "Lingua", "auto": "Automatica", "help": "Guida", "close": "Chiudi",
+    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.", "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
+    "download": "Scarica HTML per l’uso offline", "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.", "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
+    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.", "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.", "moreApps": "Altre app di TaiOne ↗", "feedback": "Segnala problema / suggerimento / idea",
+    "clear": "Azzera", "checkUpdate": "Cerca e installa aggiornamenti", "checking": "Verifica in corso…", "latest": "Hai già la versione più recente.", "updated": "L’aggiornamento sarà applicato alla prossima apertura.", "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "setupHeading": "Elenco parole", "startExam": "Avvia dettato", "shareList": "Condividi link", "finishEarly": "Correggi", "reviewHeading": "Correzione"
+  },
+  "ru": {
+    "name": "Русский", "appTitle": "Диктант онлайн",
+    "pastTitle": "История версий", "pastCurrent": "Текущая версия", "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
+    "openPast": "Открыть", "savePast": "Скачать", "pastAll": "Все версии", "pastLoading": "Загрузка…", "pastEmpty": "Нет доступных предыдущих версий.", "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
+    "language": "Язык", "auto": "Автоматически", "help": "Справка", "close": "Закрыть",
+    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».", "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
+    "download": "Скачать HTML для работы офлайн", "browserUpdates": "При каждом открытии браузер проверяет обновления.", "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
+    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.", "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.", "moreApps": "Другие приложения TaiOne ↗", "feedback": "Сообщить о проблеме / идея / пожелание",
+    "clear": "Сброс", "checkUpdate": "Проверить и установить обновления", "checking": "Проверка…", "latest": "У вас последняя версия.", "updated": "Новая версия будет доступна при следующем запуске.", "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "setupHeading": "Список слов", "startExam": "Начать диктант", "shareList": "Поделиться ссылкой", "finishEarly": "Проверить", "reviewHeading": "Проверка"
+  },
+  "tr": {
+    "name": "Türkçe", "appTitle": "Dikte Çalışması",
+    "pastTitle": "Sürüm geçmişi", "pastCurrent": "Geçerli sürüm", "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
+    "openPast": "Aç", "savePast": "İndir", "pastAll": "Tüm sürümleri göster", "pastLoading": "Yükleniyor…", "pastEmpty": "Önceki sürüm yok.", "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
+    "language": "Dil", "auto": "Otomatik", "help": "Yardım", "close": "Kapat",
+    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.", "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
+    "download": "Çevrimdışı HTML dosyasını indir", "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.", "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
+    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.", "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.", "moreApps": "Diğer TaiOne uygulamaları ↗", "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
+    "clear": "Sıfırla", "checkUpdate": "Güncellemeleri denetle ve yükle", "checking": "Kontrol ediliyor…", "latest": "Sürüm güncel.", "updated": "Güncelleme bir sonraki açılışta uygulanacak.", "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "setupHeading": "Kelime listesi", "startExam": "Dikteyi başlat", "shareList": "Bağlantıyı paylaş", "finishEarly": "Kontrol et", "reviewHeading": "Cevap kontrolü"
+  },
+  "ar": {
+    "name": "العربية", "appTitle": "اختبار الإملاء",
+    "pastTitle": "سجل الإصدارات", "pastCurrent": "الإصدار الحالي", "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
+    "openPast": "فتح", "savePast": "تنزيل", "pastAll": "عرض كل الإصدارات", "pastLoading": "جارٍ التحميل…", "pastEmpty": "لا توجد إصدارات سابقة متاحة.", "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
+    "language": "اللغة", "auto": "تلقائي", "help": "المساعدة", "close": "إغلاق",
+    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.", "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
+    "download": "تنزيل ملف HTML للعمل دون اتصال", "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.", "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
+    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.", "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.", "moreApps": "المزيد من تطبيقات TaiOne ↗", "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
+    "clear": "مسح", "checkUpdate": "التحقق من التحديثات وتثبيتها", "checking": "جارٍ التحقّق…", "latest": "لديك أحدث إصدار.", "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.", "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "setupHeading": "قائمة الكلمات", "startExam": "ابدأ الإملاء", "shareList": "مشاركة الرابط", "finishEarly": "تصحيح الإجابات", "reviewHeading": "مراجعة الإجابات"
+  },
+  "hi": {
+    "name": "हिन्दी", "appTitle": "श्रुतलेख परीक्षक",
+    "pastTitle": "संस्करण इतिहास", "pastCurrent": "मौजूदा संस्करण", "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
+    "openPast": "खोलें", "savePast": "डाउनलोड करें", "pastAll": "सभी संस्करण दिखाएँ", "pastLoading": "लोड हो रहा है…", "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।", "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
+    "language": "भाषा", "auto": "स्वचालित", "help": "सहायता", "close": "बंद करें",
+    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।", "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
+    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें", "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।", "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
+    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।", "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।", "moreApps": "TaiOne के अन्य ऐप देखें ↗", "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
+    "clear": "रीसेट", "checkUpdate": "अपडेट देखें और इंस्टॉल करें", "checking": "जाँच जारी है…", "latest": "आपके पास नवीनतम संस्करण है।", "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।", "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "setupHeading": "शब्द सूची", "startExam": "श्रुतलेख शुरू करें", "shareList": "लिंक साझा करें", "finishEarly": "उत्तर जाँचें", "reviewHeading": "उत्तर जाँच"
+  },
+  "bn": {
+    "name": "বাংলা", "appTitle": "শ্রুতলিপি পরীক্ষক",
+    "pastTitle": "সংস্করণের ইতিহাস", "pastCurrent": "বর্তমান সংস্করণ", "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
+    "openPast": "খুলুন", "savePast": "ডাউনলোড", "pastAll": "সব সংস্করণ দেখুন", "pastLoading": "লোড হচ্ছে…", "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।", "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
+    "language": "ভাষা", "auto": "স্বয়ংক্রিয়", "help": "সহায়তা", "close": "বন্ধ করুন",
+    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।", "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
+    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন", "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।", "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
+    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।", "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।", "moreApps": "TaiOne-এর আরও অ্যাপ দেখুন ↗", "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
+    "clear": "মুছুন", "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন", "checking": "যাচাই চলছে…", "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।", "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।", "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "setupHeading": "শব্দ তালিকা", "startExam": "শ্রুতলিপি শুরু", "shareList": "লিঙ্ক শেয়ার", "finishEarly": "উত্তর দেখুন", "reviewHeading": "উত্তর যাচাই"
+  },
+  "id": {
+    "name": "Bahasa Indonesia", "appTitle": "Latihan Dikte",
+    "pastTitle": "Riwayat versi", "pastCurrent": "Versi saat ini", "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
+    "openPast": "Buka", "savePast": "Unduh", "pastAll": "Tampilkan semua versi", "pastLoading": "Memuat…", "pastEmpty": "Belum ada versi sebelumnya.", "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
+    "language": "Bahasa", "auto": "Otomatis", "help": "Bantuan", "close": "Tutup",
+    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.", "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
+    "download": "Unduh HTML untuk penggunaan offline", "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.", "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
+    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.", "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.", "moreApps": "Lihat aplikasi TaiOne lainnya ↗", "feedback": "Laporkan masalah / saran / ide aplikasi",
+    "clear": "Hapus", "checkUpdate": "Periksa dan instal pembaruan", "checking": "Memeriksa…", "latest": "Versi sudah terbaru.", "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.", "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "setupHeading": "Daftar kata", "startExam": "Mulai dikte", "shareList": "Bagikan tautan", "finishEarly": "Periksa jawaban", "reviewHeading": "Koreksi jawaban"
+  },
+  "vi": {
+    "name": "Tiếng Việt", "appTitle": "Đọc chính tả",
+    "pastTitle": "Lịch sử phiên bản", "pastCurrent": "Phiên bản hiện tại", "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
+    "openPast": "Mở", "savePast": "Tải xuống", "pastAll": "Hiện tất cả phiên bản", "pastLoading": "Đang tải…", "pastEmpty": "Chưa có phiên bản cũ.", "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
+    "language": "Ngôn ngữ", "auto": "Tự động", "help": "Hướng dẫn", "close": "Đóng",
+    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.", "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
+    "download": "Tải tệp HTML dùng ngoại tuyến", "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.", "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
+    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.", "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.", "moreApps": "Xem thêm ứng dụng của TaiOne ↗", "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
+    "clear": "Xóa", "checkUpdate": "Kiểm tra và cài đặt bản cập nhật", "checking": "Đang kiểm tra…", "latest": "Bạn đang dùng phiên bản mới nhất.", "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.", "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "setupHeading": "Danh sách từ", "startExam": "Bắt đầu đọc", "shareList": "Chia sẻ liên kết", "finishEarly": "Chấm bài", "reviewHeading": "Kiểm tra đáp án"
+  },
+  "th": {
+    "name": "ไทย", "appTitle": "ฝึกเขียนตามคำบอก",
+    "pastTitle": "ประวัติเวอร์ชัน", "pastCurrent": "เวอร์ชันปัจจุบัน", "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
+    "openPast": "เปิด", "savePast": "ดาวน์โหลด", "pastAll": "แสดงทุกเวอร์ชัน", "pastLoading": "กำลังโหลด…", "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้", "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
+    "language": "ภาษา", "auto": "อัตโนมัติ", "help": "วิธีใช้", "close": "ปิด",
+    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม", "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
+    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์", "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด", "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
+    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต", "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย", "moreApps": "ดูแอปอื่นของ TaiOne ↗", "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
+    "clear": "ล้าง", "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต", "checking": "กำลังตรวจสอบ…", "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว", "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป", "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "setupHeading": "รายการคำศัพท์", "startExam": "เริ่มอ่าน", "shareList": "แชร์ลิงก์", "finishEarly": "ตรวจคำตอบ", "reviewHeading": "ตรวจคำตอบ"
+  }
+};
+
+const messages = {
+  en: baseEn,
+  'zh-TW': dictZhTW,
+  'zh-CN': dictZhCN
+};
+for (const [code, override] of Object.entries(localizedCore)) {
+  messages[code] = { ...baseEn, ...override };
+}
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Pure helper utilities (exported cleanly for Node tests without DOM)
+function parseWordList(raw) {
+  if (typeof raw !== 'string') return [];
+  const items = [];
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    const match = trimmed.split(/[｜|\t]/);
+    const word = (match[0] || '').trim().slice(0, 80);
+    if (!word) continue;
+    const clue = match.slice(1).join('｜').trim().slice(0, 180);
+    items.push({ word, clue });
+    if (items.length >= 120) break;
+  }
+  return items;
+}
+
+function formatWordList(items) {
+  return items.map(item => (item.clue ? `${item.word}｜${item.clue}` : item.word)).join('\n');
+}
+
+function detectItemLang(text) {
+  if (/[\u3400-\u9fff\uf900-\ufaff\u3105-\u312f]/.test(text)) return 'zh';
+  return 'en';
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function maskClue(word, clue) {
+  if (!clue) return '';
+  if (!word) return clue;
+  const blank = detectItemLang(word) === 'zh' ? '＿'.repeat(Math.min(Math.max(word.length, 2), 6)) : '______';
+  try {
+    const re = new RegExp(escapeRegExp(word), 'gi');
+    return clue.replace(re, blank);
+  } catch {
+    return clue;
+  }
+}
+
+function encodeShareHash(items, prefs = {}) {
+  const payload = {
+    v: 1,
+    s: Math.min(45, Math.max(3, Number(prefs.intervalSec) || 10)),
+    r: Math.min(3, Math.max(1, Number(prefs.repeats) || 2)),
+    o: prefs.shuffle ? 1 : 0,
+    t: items.slice(0, 120).map(item => (item.clue ? [item.word, item.clue] : [item.word]))
+  };
+  const json = JSON.stringify(payload);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+}
+
+function decodeShareHash(encoded) {
+  if (typeof encoded !== 'string' || !encoded.trim() || encoded.length > 16000) return null;
+  const raw = encoded.trim();
+  // Try Base64URL JSON first
+  try {
+    const padded = raw.replaceAll('-', '+').replaceAll('_', '/');
+    const padLen = (4 - (padded.length % 4)) % 4;
+    const bin = atob(padded + '='.repeat(padLen));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const json = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+    const data = JSON.parse(json);
+    if (data && Array.isArray(data.t)) {
+      const items = data.t
+        .slice(0, 120)
+        .map(row => {
+          if (typeof row === 'string') return { word: row.trim().slice(0, 80), clue: '' };
+          if (Array.isArray(row)) {
+            return {
+              word: String(row[0] ?? '').trim().slice(0, 80),
+              clue: String(row[1] ?? '').trim().slice(0, 180)
+            };
+          }
+          return null;
+        })
+        .filter(item => item && item.word);
+      if (items.length > 0) {
+        return {
+          items,
+          intervalSec: Math.min(45, Math.max(3, Number(data.s) || 10)),
+          repeats: Math.min(3, Math.max(1, Number(data.r) || 2)),
+          shuffle: Boolean(data.o)
+        };
+      }
+    }
+  } catch { /* Fall through to plain-text fallback */ }
+
+  // Plain URL-encoded line list fallback
+  try {
+    const decoded = decodeURIComponent(raw);
+    const items = parseWordList(decoded);
+    if (items.length > 0) {
+      return { items, intervalSec: 10, repeats: 2, shuffle: false };
+    }
+  } catch { /* Invalid hash ignored safely */ }
+  return null;
+}
+
+if (typeof module !== 'undefined' && typeof window === 'undefined') {
+  module.exports = { parseWordList, formatWordList, detectItemLang, maskClue, encodeShareHash, decodeShareHash };
+}
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  (() => {
+    const STORAGE_KEY = 'dictation-box.data';
+    const LANG_KEY = 'dictation-box.language';
+    const SCHEMA_VERSION = 1;
+    const CIRCUMFERENCE = 2 * Math.PI * 88; // 552.92
+
+    const SAMPLES = {
+      zh: [
+        '銀行｜爸爸今天去銀行領錢',
+        '長短｜這兩條繩子的長短不同',
+        '音樂｜我們喜歡上音樂課',
+        '重新｜不小心寫錯可以重新再寫',
+        '發芽｜春天的種子開始發芽',
+        '勇敢｜小兔子勇敢地跳過小溪'
+      ].join('\n'),
+      en: [
+        'apple｜蘋果',
+        'pencil｜鉛筆',
+        'morning｜早安／早晨',
+        'library｜圖書館',
+        'rabbit｜兔子',
+        'window｜窗戶'
+      ].join('\n'),
+      mix: [
+        '銀行｜爸爸今天去銀行領錢',
+        '重新｜寫錯了可以重新再試',
+        'apple｜蘋果',
+        '早晨｜清晨的陽光很舒服',
+        'library｜圖書館',
+        '勇敢｜面對困難要勇敢'
+      ].join('\n')
+    };
+
+    const uiText = {
+      en: {
+        itemsCount: n => `${n} items`,
+        mistakeCount: n => `Mistakes (${n})`,
+        retryMistakes: n => `Retry mistakes (${n})`,
+        sharedLoaded: n => `Loaded shared list (${n} items)`,
+        engineSpeech: (zh, en) => `Voice ready · ZH ${zh ? 'OK' : 'N/A'} · EN ${en ? 'OK' : 'N/A'}`,
+        engineFallback: 'No voice engine found on this device. Switching to silent beat cues automatically.',
+        engineManualBeat: 'Silent beat mode is enabled in Help (?).',
+        modeSpeech: 'Voice + Timer',
+        modeBeat: 'Silent Beat',
+        phaseRead: (k, total) => `Reading ${k} / ${total}`,
+        phaseClue: 'Clue sentence',
+        phaseWrite: 'Write now',
+        phasePaused: 'Paused',
+        phaseWait: 'Next…',
+        subSpeech: 'Listen carefully',
+        subBeat: 'Follow the beat',
+        subWrite: 'Write on paper',
+        markWrong: 'Mark wrong',
+        markedWrong: 'Missed',
+        speakAria: w => `Read ${w}`,
+        copied: 'Share link copied.',
+        sharedDone: 'Share sheet opened.',
+        copyFailed: 'Copy the link below manually.',
+        emptyWarn: 'Add at least one word first.',
+        savedMine: 'Saved to your list.',
+        testPhraseZh: '你好，這是聽寫測試',
+        testPhraseEn: 'Hello, ready for dictation.',
+        voiceAuto: 'Auto',
+        clearedUndo: 'Cleared. Tap Undo to restore.'
+      },
+      'zh-TW': {
+        itemsCount: n => `共 ${n} 題`,
+        mistakeCount: n => `錯字複考 (${n})`,
+        retryMistakes: n => `複考錯字 (${n})`,
+        sharedLoaded: n => `已載入分享的考題（共 ${n} 題）`,
+        engineSpeech: (zh, en) => `本機語音就緒 · 中文${zh ? '可用' : '缺'} · 英文${en ? '可用' : '缺'}`,
+        engineFallback: '目前裝置無可用語音引擎，已自動改用「無聲節拍提示模式」。',
+        engineManualBeat: '已手動開啟無聲節拍模式（可在「？」關閉）。',
+        modeSpeech: '語音朗讀',
+        modeBeat: '無聲節拍',
+        phaseRead: (k, total) => `第 ${k} / ${total} 遍`,
+        phaseClue: '例句提示',
+        phaseWrite: '請書寫',
+        phasePaused: '已暫停',
+        phaseWait: '準備中',
+        subSpeech: '專心聽題',
+        subBeat: '跟著節拍寫',
+        subWrite: '拿起紙筆寫下來',
+        markWrong: '圈錯字',
+        markedWrong: '錯字',
+        speakAria: w => `重唸 ${w}`,
+        copied: '已複製考題連結，可貼給全班 LINE 群組。',
+        sharedDone: '已開啟分享面板。',
+        copyFailed: '無法自動複製，請手動複製下方連結。',
+        emptyWarn: '請先輸入至少一題聽寫詞語。',
+        savedMine: '已存為我的題庫。',
+        testPhraseZh: '你好，準備開始聽寫囉。',
+        testPhraseEn: 'Hello, ready for dictation.',
+        voiceAuto: '自動選擇',
+        clearedUndo: '已清空錯字本，可按復原救回。'
+      },
+      'zh-CN': {
+        itemsCount: n => `共 ${n} 题`,
+        mistakeCount: n => `错字复考 (${n})`,
+        retryMistakes: n => `复考错字 (${n})`,
+        sharedLoaded: n => `已载入分享的考题（共 ${n} 题）`,
+        engineSpeech: (zh, en) => `本地语音就绪 · 中文${zh ? '可用' : '缺'} · 英文${en ? '可用' : '缺'}`,
+        engineFallback: '当前设备无可用语音引擎，已自动切换为“无声节拍提示模式”。',
+        engineManualBeat: '已手动开启无声节拍模式（可在“？”关闭）。',
+        modeSpeech: '语音朗读',
+        modeBeat: '无声节拍',
+        modeCount: '',
+        phaseRead: (k, total) => `第 ${k} / ${total} 遍`,
+        phaseClue: '例句提示',
+        phaseWrite: '请书写',
+        phasePaused: '已暂停',
+        phaseWait: '准备中',
+        subSpeech: '专心听题',
+        subBeat: '跟着节拍写',
+        subWrite: '拿起纸笔写下来',
+        markWrong: '圈错字',
+        markedWrong: '错字',
+        speakAria: w => `重读 ${w}`,
+        copied: '已复制考题链接。',
+        sharedDone: '已打开分享面板。',
+        copyFailed: '无法自动复制，请手动复制下方链接。',
+        emptyWarn: '请先输入至少一题。',
+        savedMine: '已存为我的题库。',
+        testPhraseZh: '你好，准备开始听写。',
+        testPhraseEn: 'Hello, ready for dictation.',
+        voiceAuto: '自动选择',
+        clearedUndo: '已清空错字本，可撤销恢复。'
+      }
+    };
+
+    const defaultPrefs = () => ({
+      intervalSec: 10,
+      repeats: 2,
+      shuffle: false,
+      rateZh: 0.75,
+      rateEn: 0.8,
+      soundOn: true,
+      beatOnly: false,
+      voiceZh: '',
+      voiceEn: ''
+    });
+
+    function readStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return null;
+        const p = parsed.prefs && typeof parsed.prefs === 'object' ? parsed.prefs : {};
+        const mistakes = Array.isArray(parsed.mistakes)
+          ? parsed.mistakes
+              .filter(m => m && typeof m.word === 'string' && m.word.trim())
+              .slice(0, 200)
+              .map(m => ({
+                word: m.word.trim().slice(0, 80),
+                clue: typeof m.clue === 'string' ? m.clue.trim().slice(0, 180) : '',
+                count: Number.isInteger(m.count) && m.count > 0 ? m.count : 1
+              }))
+          : [];
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          rawText: typeof parsed.rawText === 'string' ? parsed.rawText : SAMPLES.mix,
+          prefs: {
+            intervalSec: Math.min(45, Math.max(3, Number(p.intervalSec) || 10)),
+            repeats: Math.min(3, Math.max(1, Number(p.repeats) || 2)),
+            shuffle: Boolean(p.shuffle),
+            rateZh: [0.65, 0.75, 0.85, 1].includes(Number(p.rateZh)) ? Number(p.rateZh) : 0.75,
+            rateEn: [0.7, 0.8, 0.9, 1].includes(Number(p.rateEn)) ? Number(p.rateEn) : 0.8,
+            soundOn: p.soundOn !== false,
+            beatOnly: Boolean(p.beatOnly),
+            voiceZh: typeof p.voiceZh === 'string' ? p.voiceZh : '',
+            voiceEn: typeof p.voiceEn === 'string' ? p.voiceEn : ''
+          },
+          mistakes
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function writeStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          schemaVersion: SCHEMA_VERSION,
+          rawText: state.ownRawText,
+          prefs: state.prefs,
+          mistakes: state.mistakes
+        }));
+      } catch { /* Private mode or quota full: keep working in memory */ }
+    }
+
+    function getUi() {
+      const code = document.documentElement.lang;
+      return uiText[code] || uiText.en;
+    }
+
+    const saved = readStorage();
+    const state = {
+      ownRawText: saved ? saved.rawText : SAMPLES.mix,
+      activeRawText: saved ? saved.rawText : SAMPLES.mix,
+      prefs: saved ? saved.prefs : defaultPrefs(),
+      mistakes: saved ? saved.mistakes : [],
+      undoMistakes: null,
+      sharedActive: false,
+      view: 'setup', // 'setup' | 'exam' | 'review'
+      examItems: [],
+      examIndex: 0,
+      wrongSet: new Set(),
+      paused: false,
+      runToken: 0,
+      countdownTimer: null,
+      countdownRemaining: 0,
+      countdownEndAt: 0,
+      countdownTotal: 0,
+      voices: [],
+      audioCtx: null,
+      wakeLock: null,
+      toastTimer: null,
+      activeDialogOpen: false
+    };
+
+    // Expose read-only guard for site.js manual update safety check
+    window.__dictationExamActive = () => state.view === 'exam' && !state.paused;
+
+    const el = id => document.getElementById(id);
+
+    // Error escape hatch
+    function showCrashBanner() {
+      const banner = el('crashBanner');
+      if (banner) banner.hidden = false;
+    }
+    window.addEventListener('error', showCrashBanner);
+    window.addEventListener('unhandledrejection', event => {
+      if (event?.reason && String(event.reason).includes('AbortError')) return;
+      showCrashBanner();
+    });
+
+    // WebAudio chime helper (short transient cues only — zero silent keep-alive audio)
+    function ensureAudio() {
+      if (!state.prefs.soundOn) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      try {
+        if (!state.audioCtx) state.audioCtx = new Ctx();
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume().catch(() => {});
+        }
+        return state.audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function suspendAudio() {
+      if (!state.audioCtx) return;
+      try {
+        if (state.audioCtx.state === 'running') {
+          state.audioCtx.suspend().catch(() => {});
+        }
+      } catch { /* ignore */ }
+    }
+
+    function playTone(freq, duration = 0.09, gainPeak = 0.14, type = 'triangle') {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch { /* ignore audio errors */ }
+    }
+
+    const chime = {
+      read: () => playTone(660, 0.11, 0.13, 'sine'),
+      write: () => {
+        playTone(523.25, 0.09, 0.11, 'triangle');
+        setTimeout(() => playTone(783.99, 0.12, 0.12, 'triangle'), 90);
+      },
+      tick: () => playTone(440, 0.045, 0.07, 'sine'),
+      mark: () => playTone(330, 0.09, 0.12, 'triangle'),
+      unmark: () => playTone(587.33, 0.07, 0.09, 'sine'),
+      done: () => {
+        playTone(523.25, 0.12, 0.12, 'sine');
+        setTimeout(() => playTone(659.25, 0.12, 0.12, 'sine'), 110);
+        setTimeout(() => playTone(783.99, 0.2, 0.14, 'sine'), 220);
+      }
+    };
+
+    // WakeLock (screen only, never silent audio)
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !state.wakeLock && document.visibilityState === 'visible') {
+          state.wakeLock = await navigator.wakeLock.request('screen');
+          state.wakeLock.addEventListener('release', () => { state.wakeLock = null; });
+        }
+      } catch { /* unsupported or rejected safely */ }
+    }
+    function releaseWakeLock() {
+      if (!state.wakeLock) return;
+      try { state.wakeLock.release().catch(() => {}); } catch { /* ignore */ }
+      state.wakeLock = null;
+    }
+
+    // Toast (overlay, never shifts layout)
+    function showToast(msg) {
+      const node = el('toast');
+      if (!node || !msg) return;
+      node.textContent = msg;
+      node.hidden = false;
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => { node.hidden = true; }, 1800);
+    }
+
+    // Speech Synthesis detection & helpers
+    const hasTts = () => typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+
+    function loadVoices() {
+      if (!hasTts()) { state.voices = []; return; }
+      try {
+        state.voices = window.speechSynthesis.getVoices() || [];
+      } catch {
+        state.voices = [];
+      }
+      populateVoiceSelects();
+      updateEngineStatus();
+    }
+
+    function pickVoice(langType) {
+      const prefName = langType === 'zh' ? state.prefs.voiceZh : state.prefs.voiceEn;
+      if (prefName) {
+        const hit = state.voices.find(v => v.name === prefName);
+        if (hit) return hit;
+      }
+      if (langType === 'zh') {
+        return state.voices.find(v => /^zh[-_]tw/i.test(v.lang))
+          || state.voices.find(v => /^zh[-_]hant/i.test(v.lang))
+          || state.voices.find(v => /^zh[-_]hk/i.test(v.lang))
+          || state.voices.find(v => /^zh/i.test(v.lang))
+          || null;
+      }
+      return state.voices.find(v => /^en[-_]us/i.test(v.lang))
+        || state.voices.find(v => /^en[-_]gb/i.test(v.lang))
+        || state.voices.find(v => /^en/i.test(v.lang))
+        || null;
+    }
+
+    function isSilentBeatMode() {
+      if (state.prefs.beatOnly) return true;
+      if (!hasTts()) return true;
+      // Only force silent beat if voices loaded and none exist at all
+      return state.voices.length === 0;
+    }
+
+    function populateVoiceSelects() {
+      const ui = getUi();
+      const fill = (selectEl, filterRe, current) => {
+        if (!selectEl) return;
+        selectEl.replaceChildren();
+        selectEl.add(new Option(ui.voiceAuto, ''));
+        const list = state.voices.filter(v => filterRe.test(v.lang));
+        for (const v of list) {
+          selectEl.add(new Option(`${v.name} (${v.lang})`, v.name));
+        }
+        selectEl.value = list.some(v => v.name === current) ? current : '';
+      };
+      fill(el('prefVoiceZh'), /^zh/i, state.prefs.voiceZh);
+      fill(el('prefVoiceEn'), /^en/i, state.prefs.voiceEn);
+    }
+
+    function updateEngineStatus() {
+      const node = el('engineStatus');
+      if (!node) return;
+      const ui = getUi();
+      if (state.prefs.beatOnly) {
+        node.textContent = ui.engineManualBeat;
+        node.classList.add('is-fallback');
+        return;
+      }
+      if (!hasTts() || state.voices.length === 0) {
+        node.textContent = ui.engineFallback;
+        node.classList.add('is-fallback');
+        return;
+      }
+      const hasZh = Boolean(pickVoice('zh'));
+      const hasEn = Boolean(pickVoice('en'));
+      node.textContent = ui.engineSpeech(hasZh, hasEn);
+      node.classList.remove('is-fallback');
+    }
+
+    function cancelSpeech() {
+      if (!hasTts()) return;
+      try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+    }
+
+    function speakText(text, langType, rateScale = 1) {
+      return new Promise(resolve => {
+        if (!hasTts() || state.prefs.beatOnly || !text) {
+          setTimeout(resolve, 650);
+          return;
+        }
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(guard);
+          resolve();
+        };
+        const guard = setTimeout(done, Math.max(3500, text.length * 650));
+        try {
+          const utt = new window.SpeechSynthesisUtterance(text);
+          const voice = pickVoice(langType);
+          if (voice) {
+            utt.voice = voice;
+            utt.lang = voice.lang;
+          } else {
+            utt.lang = langType === 'zh' ? 'zh-TW' : 'en-US';
+          }
+          const baseRate = langType === 'zh' ? state.prefs.rateZh : state.prefs.rateEn;
+          utt.rate = Math.max(0.5, Math.min(1.2, baseRate * rateScale));
+          utt.onend = done;
+          utt.onerror = done;
+          window.speechSynthesis.speak(utt);
+        } catch {
+          done();
+        }
+      });
+    }
+
+    // Language wiring
+    const language = el('language');
+    let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+    try { choice ||= matchLanguage(localStorage.getItem(LANG_KEY)); } catch {}
+    language.add(new Option('', 'auto'));
+    for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+    function translate() {
+      const code = choice || detectLanguage(navigator.languages, navigator.language);
+      const t = messages[code];
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.appTitle;
+      language.options[0].textContent = t.auto;
+      language.value = choice || 'auto';
+      for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+      for (const node of document.querySelectorAll('[data-text]')) {
+        const key = node.dataset.text;
+        if (t[key]) node.textContent = t[key];
+      }
+      const fb = el('feedback');
+      if (fb) {
+        const ver = typeof RELEASE === 'string' ? RELEASE : 'v001';
+        const params = new URLSearchParams({ app: 'dictation-box', v: ver, lang: code });
+        fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+      }
+      populateVoiceSelects();
+      refreshDynamicLabels();
+    }
+
+    function refreshDynamicLabels() {
+      const ui = getUi();
+      const t = messages[document.documentElement.lang];
+      const items = parseWordList(el('wordInput').value);
+      el('wordCountBadge').textContent = ui.itemsCount(items.length);
+      el('intervalValue').textContent = `${state.prefs.intervalSec}s`;
+      el('orderToggle').setAttribute('aria-pressed', String(state.prefs.shuffle));
+      el('orderText').textContent = state.prefs.shuffle ? t.orderShuffle : t.orderSeq;
+      el('mistakeBtnLabel').textContent = ui.mistakeCount(state.mistakes.length);
+      el('reviewMistakes').disabled = state.mistakes.length === 0;
+      el('sharedLabel').textContent = ui.sharedLoaded(parseWordList(state.activeRawText).length);
+      updateEngineStatus();
+      if (state.view === 'exam') {
+        el('examModeBadge').textContent = isSilentBeatMode() ? ui.modeBeat : ui.modeSpeech;
+        el('pauseText').textContent = state.paused ? t.resume : t.pause;
+      }
+      if (state.view === 'review') renderReview();
+    }
+
+    language.onchange = () => {
+      choice = matchLanguage(language.value);
+      try {
+        if (choice) localStorage.setItem(LANG_KEY, choice);
+        else localStorage.removeItem(LANG_KEY);
+      } catch {}
+      if (location.protocol !== 'file:') {
+        const url = new URL(location.href);
+        url.searchParams.delete('lang');
+        history.replaceState(null, '', url);
+      }
+      translate();
+    };
+    window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+    // Version display (RELEASE stays 'v001', Beta badge lives cleanly beside it)
+    if (typeof RELEASE === 'string') {
+      el('version').textContent = RELEASE;
+      const activeVer = el('activeVersion');
+      if (activeVer) activeVer.textContent = `${RELEASE} · Beta`;
+    }
+
+    // View switching
+    function setView(name) {
+      state.view = name;
+      el('viewSetup').hidden = name !== 'setup';
+      el('viewExam').hidden = name !== 'exam';
+      el('viewReview').hidden = name !== 'review';
+      if (name !== 'exam') {
+        stopExamEngine();
+        releaseWakeLock();
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function stopExamEngine() {
+      state.runToken++;
+      clearInterval(state.countdownTimer);
+      state.countdownTimer = null;
+      cancelSpeech();
+      el('beatRing').classList.remove('is-speaking', 'is-beat');
+    }
+
+    function triggerBeatPulse() {
+      const ring = el('beatRing');
+      ring.classList.remove('is-beat');
+      // Force reflow so pulse restarts cleanly
+      void ring.offsetWidth;
+      ring.classList.add('is-beat');
+    }
+
+    function sleepAbortable(ms, token) {
+      return new Promise(resolve => {
+        const end = Date.now() + ms;
+        const step = () => {
+          if (token !== state.runToken) return resolve(false);
+          if (state.paused) {
+            setTimeout(step, 120);
+            return;
+          }
+          const left = end - Date.now();
+          if (left <= 0) return resolve(true);
+          setTimeout(step, Math.min(120, left));
+        };
+        step();
+      });
+    }
+
+    function updateDial(ratio) {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      el('dialProgress').style.strokeDashoffset = String(CIRCUMFERENCE * (1 - clamped));
+    }
+
+    function setPauseIcon(paused) {
+      const icon = el('pauseIcon');
+      if (!icon) return;
+      icon.replaceChildren();
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', paused ? 'M7 5v14l11-7z' : 'M8 6h3v12H8zM13 6h3v12h-3z');
+      icon.appendChild(path);
+    }
+
+    async function runCurrentWord() {
+      stopExamEngine();
+      const token = state.runToken;
+      state.paused = false;
+      const t = messages[document.documentElement.lang];
+      const ui = getUi();
+      el('pauseText').textContent = t.pause;
+      setPauseIcon(false);
+
+      const item = state.examItems[state.examIndex];
+      if (!item) {
+        finishExam();
+        return;
+      }
+
+      const total = state.examItems.length;
+      el('examProgress').textContent = `${state.examIndex + 1} / ${total}`;
+      el('progressBar').style.width = `${((state.examIndex + 1) / total) * 100}%`;
+      el('examModeBadge').textContent = isSilentBeatMode() ? ui.modeBeat : ui.modeSpeech;
+
+      // Masked clue (never spoils the target word!)
+      if (item.clue) {
+        el('examClueCard').hidden = false;
+        el('examClueText').textContent = maskClue(item.word, item.clue);
+      } else {
+        el('examClueCard').hidden = true;
+        el('examClueText').textContent = '';
+      }
+
+      const langType = detectItemLang(item.word);
+      const repeats = state.prefs.repeats;
+      const beatOnly = isSilentBeatMode();
+
+      el('beatRing').classList.add('is-speaking');
+      updateDial(1);
+
+      for (let r = 1; r <= repeats; r++) {
+        if (token !== state.runToken) return;
+        el('examPhase').textContent = ui.phaseRead(r, repeats);
+        el('examTimer').textContent = `${r}`;
+        el('examSubnote').textContent = beatOnly ? ui.subBeat : ui.subSpeech;
+        chime.read();
+        triggerBeatPulse();
+
+        if (beatOnly) {
+          if (!(await sleepAbortable(1300, token))) return;
+        } else {
+          const scale = r === 1 ? 1 : 0.92;
+          await speakText(item.word, langType, scale);
+          if (token !== state.runToken) return;
+          while (state.paused && token === state.runToken) {
+            if (!(await sleepAbortable(150, token))) return;
+          }
+        }
+
+        // Read context clue after the first pass to clarify homophones/polyphones
+        if (r === 1 && item.clue) {
+          if (!(await sleepAbortable(420, token))) return;
+          el('examPhase').textContent = ui.phaseClue;
+          triggerBeatPulse();
+          if (beatOnly) {
+            if (!(await sleepAbortable(1300, token))) return;
+          } else {
+            const clueLang = detectItemLang(item.clue);
+            await speakText(item.clue, clueLang, 0.95);
+            if (token !== state.runToken) return;
+          }
+        }
+
+        if (r < repeats) {
+          if (!(await sleepAbortable(700, token))) return;
+        }
+      }
+
+      if (token !== state.runToken) return;
+      el('beatRing').classList.remove('is-speaking');
+      chime.write();
+      startCountdown(state.prefs.intervalSec, token);
+    }
+
+    function startCountdown(seconds, token) {
+      const ui = getUi();
+      state.countdownTotal = Math.max(1, seconds);
+      state.countdownRemaining = seconds;
+      state.countdownEndAt = Date.now() + seconds * 1000;
+      el('examPhase').textContent = ui.phaseWrite;
+      el('examSubnote').textContent = ui.subWrite;
+      let lastWhole = Math.ceil(seconds);
+      el('examTimer').textContent = String(lastWhole).padStart(2, '0');
+      updateDial(1);
+
+      clearInterval(state.countdownTimer);
+      state.countdownTimer = setInterval(() => {
+        if (token !== state.runToken) {
+          clearInterval(state.countdownTimer);
+          return;
+        }
+        if (state.paused) return;
+        const leftMs = Math.max(0, state.countdownEndAt - Date.now());
+        state.countdownRemaining = leftMs / 1000;
+        const whole = Math.ceil(state.countdownRemaining);
+        if (whole !== lastWhole) {
+          lastWhole = whole;
+          if (whole > 0 && whole <= 3) chime.tick();
+        }
+        el('examTimer').textContent = String(whole).padStart(2, '0');
+        updateDial(leftMs / (state.countdownTotal * 1000));
+        if (leftMs <= 0) {
+          clearInterval(state.countdownTimer);
+          state.countdownTimer = null;
+          if (state.examIndex < state.examItems.length - 1) {
+            state.examIndex++;
+            runCurrentWord();
+          } else {
+            finishExam();
+          }
+        }
+      }, 100);
+    }
+
+    function startExam(itemsInput) {
+      const rawItems = itemsInput || parseWordList(el('wordInput').value);
+      if (rawItems.length === 0) {
+        showToast(getUi().emptyWarn);
+        el('wordInput').focus();
+        return;
+      }
+      const list = rawItems.map(x => ({ word: x.word, clue: x.clue || '' }));
+      if (state.prefs.shuffle && list.length > 1) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+      ensureAudio();
+      state.examItems = list;
+      state.examIndex = 0;
+      state.wrongSet = new Set();
+      state.paused = false;
+      setView('exam');
+      requestWakeLock();
+      runCurrentWord();
+    }
+
+    function finishExam() {
+      stopExamEngine();
+      releaseWakeLock();
+      chime.done();
+      setView('review');
+      renderReview();
+    }
+
+    function syncMistakeRecord(item, isWrong) {
+      const key = `${item.word}\u0000${item.clue || ''}`;
+      const idx = state.mistakes.findIndex(m => `${m.word}\u0000${m.clue || ''}` === key);
+      if (isWrong) {
+        if (idx === -1) state.mistakes.push({ word: item.word, clue: item.clue || '', count: 1 });
+        else state.mistakes[idx].count += 1;
+      } else if (idx !== -1) {
+        state.mistakes.splice(idx, 1);
+      }
+      writeStorage();
+    }
+
+    function renderWordDisplay(word) {
+      const frag = document.createDocumentFragment();
+      if (detectItemLang(word) === 'zh') {
+        const row = document.createElement('div');
+        row.className = 'tianzige-row';
+        for (const ch of Array.from(word)) {
+          if (/\s/.test(ch)) continue;
+          const cell = document.createElement('span');
+          cell.className = 'tianzi-cell';
+          cell.textContent = ch;
+          row.appendChild(cell);
+        }
+        frag.appendChild(row);
+      } else {
+        const line = document.createElement('span');
+        line.className = 'en-ruled';
+        line.dir = 'ltr';
+        line.textContent = word;
+        frag.appendChild(line);
+      }
+      return frag;
+    }
+
+    function renderReview() {
+      const ui = getUi();
+      const total = state.examItems.length;
+      const wrongCount = state.wrongSet.size;
+      const rightCount = Math.max(0, total - wrongCount);
+      const rate = total > 0 ? Math.round((rightCount / total) * 100) : 0;
+
+      el('scoreTotal').textContent = String(total);
+      el('scoreRight').textContent = String(rightCount);
+      el('scoreWrong').textContent = String(wrongCount);
+      el('scoreRate').textContent = `${rate}%`;
+      el('allRightBanner').hidden = !(total > 0 && wrongCount === 0);
+
+      const retryBtn = el('retryMistakes');
+      if (wrongCount > 0) {
+        retryBtn.hidden = false;
+        el('retryMistakesLabel').textContent = ui.retryMistakes(wrongCount);
+      } else if (state.mistakes.length > 0) {
+        retryBtn.hidden = false;
+        el('retryMistakesLabel').textContent = ui.retryMistakes(state.mistakes.length);
+      } else {
+        retryBtn.hidden = true;
+      }
+
+      const grid = el('answerGrid');
+      grid.replaceChildren();
+
+      state.examItems.forEach((item, index) => {
+        const isWrong = state.wrongSet.has(index);
+        const card = document.createElement('article');
+        card.className = 'answer-card' + (isWrong ? ' is-wrong' : '');
+        card.setAttribute('role', 'listitem');
+
+        const top = document.createElement('div');
+        top.className = 'answer-card-top';
+
+        const num = document.createElement('span');
+        num.className = 'card-index';
+        num.dir = 'ltr';
+        num.textContent = String(index + 1).padStart(2, '0');
+
+        const tools = document.createElement('div');
+        tools.className = 'card-tools';
+
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button';
+        speakBtn.className = 'card-speak';
+        speakBtn.setAttribute('aria-label', ui.speakAria(item.word));
+        const spkSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        spkSvg.setAttribute('viewBox', '0 0 24 24');
+        spkSvg.setAttribute('class', 'icon');
+        spkSvg.setAttribute('aria-hidden', 'true');
+        const spkPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        spkPath.setAttribute('d', 'M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12');
+        spkSvg.appendChild(spkPath);
+        speakBtn.appendChild(spkSvg);
+        speakBtn.onclick = e => {
+          e.stopPropagation();
+          cancelSpeech();
+          speakText(item.word, detectItemLang(item.word), 0.92);
+        };
+
+        const markBtn = document.createElement('button');
+        markBtn.type = 'button';
+        markBtn.className = 'mark-btn';
+        markBtn.setAttribute('aria-pressed', String(isWrong));
+        markBtn.textContent = isWrong ? ui.markedWrong : ui.markWrong;
+
+        const toggleWrong = () => {
+          const next = !state.wrongSet.has(index);
+          if (next) {
+            state.wrongSet.add(index);
+            chime.mark();
+          } else {
+            state.wrongSet.delete(index);
+            chime.unmark();
+          }
+          syncMistakeRecord(item, next);
+          renderReview();
+          el('mistakeBtnLabel').textContent = ui.mistakeCount(state.mistakes.length);
+          el('reviewMistakes').disabled = state.mistakes.length === 0;
+        };
+
+        markBtn.onclick = e => {
+          e.stopPropagation();
+          toggleWrong();
+        };
+
+        tools.append(speakBtn, markBtn);
+        top.append(num, tools);
+
+        const mainBtn = document.createElement('button');
+        mainBtn.type = 'button';
+        mainBtn.className = 'card-main-btn';
+        mainBtn.setAttribute('aria-pressed', String(isWrong));
+        mainBtn.appendChild(renderWordDisplay(item.word));
+        if (item.clue) {
+          const hint = document.createElement('p');
+          hint.className = 'card-hint';
+          hint.textContent = item.clue;
+          mainBtn.appendChild(hint);
+        }
+        mainBtn.onclick = toggleWrong;
+
+        card.append(top, mainBtn);
+        grid.appendChild(card);
+      });
+    }
+
+    // Share URL builder
+    async function shareCurrentList(itemsInput) {
+      const ui = getUi();
+      const items = itemsInput || parseWordList(el('wordInput').value);
+      if (items.length === 0) {
+        showToast(ui.emptyWarn);
+        return;
+      }
+      const hash = encodeShareHash(items, state.prefs);
+      const base = location.protocol === 'file:'
+        ? 'https://peterkuo.github.io/dictation-box/'
+        : `${location.origin}${location.pathname}`;
+      const shareUrl = `${base}#q=${hash}`;
+      const title = messages[document.documentElement.lang].appTitle;
+
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title, url: shareUrl });
+          showToast(ui.sharedDone);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(shareUrl);
+          el('fallbackCopyBox').hidden = true;
+          showToast(ui.copied);
+          return;
+        }
+      } catch { /* Fall through to manual copy input */ }
+
+      const box = el('fallbackCopyBox');
+      const input = el('fallbackCopyInput');
+      if (box && input) {
+        box.hidden = false;
+        input.value = shareUrl;
+        input.focus();
+        input.select();
+      }
+      showToast(ui.copyFailed);
+    }
+
+    // Bind Setup controls
+    el('wordInput').value = state.activeRawText;
+    el('wordInput').addEventListener('input', () => {
+      state.activeRawText = el('wordInput').value;
+      if (!state.sharedActive) {
+        state.ownRawText = state.activeRawText;
+        writeStorage();
+      }
+      refreshDynamicLabels();
+    });
+
+    el('presetZh').onclick = () => {
+      state.sharedActive = false;
+      el('sharedBanner').hidden = true;
+      state.ownRawText = state.activeRawText = SAMPLES.zh;
+      el('wordInput').value = SAMPLES.zh;
+      writeStorage();
+      refreshDynamicLabels();
+    };
+    el('presetEn').onclick = () => {
+      state.sharedActive = false;
+      el('sharedBanner').hidden = true;
+      state.ownRawText = state.activeRawText = SAMPLES.en;
+      el('wordInput').value = SAMPLES.en;
+      writeStorage();
+      refreshDynamicLabels();
+    };
+    el('presetMix').onclick = () => {
+      state.sharedActive = false;
+      el('sharedBanner').hidden = true;
+      state.ownRawText = state.activeRawText = SAMPLES.mix;
+      el('wordInput').value = SAMPLES.mix;
+      writeStorage();
+      refreshDynamicLabels();
+    };
+    el('clearList').onclick = () => {
+      el('wordInput').value = '';
+      state.activeRawText = '';
+      if (!state.sharedActive) {
+        state.ownRawText = '';
+        writeStorage();
+      }
+      refreshDynamicLabels();
+      el('wordInput').focus();
+    };
+
+    el('intervalMinus').onclick = () => {
+      state.prefs.intervalSec = Math.max(3, state.prefs.intervalSec - 1);
+      writeStorage();
+      refreshDynamicLabels();
+    };
+    el('intervalPlus').onclick = () => {
+      state.prefs.intervalSec = Math.min(45, state.prefs.intervalSec + 1);
+      writeStorage();
+      refreshDynamicLabels();
+    };
+    el('orderToggle').onclick = () => {
+      state.prefs.shuffle = !state.prefs.shuffle;
+      writeStorage();
+      refreshDynamicLabels();
+    };
+
+    el('startExam').onclick = () => startExam();
+    el('shareSetup').onclick = () => shareCurrentList();
+    el('closeFallbackCopy').onclick = () => { el('fallbackCopyBox').hidden = true; };
+    el('reviewMistakes').onclick = () => {
+      if (state.mistakes.length === 0) return;
+      startExam(state.mistakes);
+    };
+
+    el('saveShared').onclick = () => {
+      state.ownRawText = el('wordInput').value;
+      state.sharedActive = false;
+      el('sharedBanner').hidden = true;
+      writeStorage();
+      showToast(getUi().savedMine);
+    };
+    el('dismissShared').onclick = () => {
+      state.sharedActive = false;
+      el('sharedBanner').hidden = true;
+      state.activeRawText = state.ownRawText;
+      el('wordInput').value = state.ownRawText;
+      if (location.protocol !== 'file:' && location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      refreshDynamicLabels();
+    };
+
+    // Bind Exam controls
+    el('pauseToggle').onclick = () => {
+      const t = messages[document.documentElement.lang];
+      const ui = getUi();
+      state.paused = !state.paused;
+      if (state.paused) {
+        cancelSpeech();
+        releaseWakeLock();
+        el('examPhase').textContent = ui.phasePaused;
+        el('pauseText').textContent = t.resume;
+        setPauseIcon(true);
+      } else {
+        requestWakeLock();
+        el('pauseText').textContent = t.pause;
+        setPauseIcon(false);
+        if (state.countdownTimer) {
+          state.countdownEndAt = Date.now() + state.countdownRemaining * 1000;
+          el('examPhase').textContent = ui.phaseWrite;
+        } else {
+          runCurrentWord();
+        }
+      }
+    };
+
+    el('repeatWord').onclick = () => {
+      if (state.view !== 'exam') return;
+      runCurrentWord();
+    };
+    el('prevWord').onclick = () => {
+      if (state.view !== 'exam') return;
+      if (state.examIndex > 0) {
+        state.examIndex--;
+        runCurrentWord();
+      } else {
+        runCurrentWord();
+      }
+    };
+    el('nextWord').onclick = () => {
+      if (state.view !== 'exam') return;
+      if (state.examIndex < state.examItems.length - 1) {
+        state.examIndex++;
+        runCurrentWord();
+      } else {
+        finishExam();
+      }
+    };
+    el('finishEarly').onclick = () => finishExam();
+
+    // Bind Review controls
+    el('retryMistakes').onclick = () => {
+      const sessionWrong = state.examItems.filter((_, i) => state.wrongSet.has(i));
+      startExam(sessionWrong.length > 0 ? sessionWrong : state.mistakes);
+    };
+    el('shareReview').onclick = () => shareCurrentList(state.examItems);
+    el('restartExam').onclick = () => startExam(state.examItems);
+    el('backSetup').onclick = () => setView('setup');
+
+    // Bind Help & Preferences dialog
+    const dialog = el('helpDialog');
+    el('help').onclick = () => {
+      syncPrefControls();
+      dialog.showModal();
+    };
+    el('close').onclick = () => dialog.close();
+
+    function syncPrefControls() {
+      el('prefRepeats').value = String(state.prefs.repeats);
+      el('prefRateZh').value = String(state.prefs.rateZh);
+      el('prefRateEn').value = String(state.prefs.rateEn);
+      el('prefSound').checked = Boolean(state.prefs.soundOn);
+      el('prefBeatOnly').checked = Boolean(state.prefs.beatOnly);
+      populateVoiceSelects();
+    }
+
+    el('prefRepeats').onchange = e => { state.prefs.repeats = Number(e.target.value) || 2; writeStorage(); };
+    el('prefRateZh').onchange = e => { state.prefs.rateZh = Number(e.target.value) || 0.75; writeStorage(); };
+    el('prefRateEn').onchange = e => { state.prefs.rateEn = Number(e.target.value) || 0.8; writeStorage(); };
+    el('prefSound').onchange = e => { state.prefs.soundOn = Boolean(e.target.checked); writeStorage(); };
+    el('prefBeatOnly').onchange = e => {
+      state.prefs.beatOnly = Boolean(e.target.checked);
+      writeStorage();
+      updateEngineStatus();
+      if (state.view === 'exam') refreshDynamicLabels();
+    };
+    el('prefVoiceZh').onchange = e => { state.prefs.voiceZh = e.target.value; writeStorage(); updateEngineStatus(); };
+    el('prefVoiceEn').onchange = e => { state.prefs.voiceEn = e.target.value; writeStorage(); updateEngineStatus(); };
+
+    el('testAudio').onclick = async () => {
+      const ui = getUi();
+      chime.write();
+      if (!isSilentBeatMode()) {
+        const lang = document.documentElement.lang;
+        if (lang.startsWith('zh')) await speakText(ui.testPhraseZh, 'zh', 1);
+        else await speakText(ui.testPhraseEn, 'en', 1);
+      } else {
+        showToast(ui.engineFallback);
+      }
+    };
+
+    el('clearMistakes').onclick = () => {
+      if (state.mistakes.length === 0) return;
+      state.undoMistakes = state.mistakes.slice();
+      state.mistakes = [];
+      state.wrongSet.clear();
+      writeStorage();
+      el('undoRow').hidden = false;
+      refreshDynamicLabels();
+      showToast(getUi().clearedUndo);
+    };
+    el('undoClear').onclick = () => {
+      if (!state.undoMistakes) return;
+      state.mistakes = state.undoMistakes;
+      state.undoMistakes = null;
+      writeStorage();
+      el('undoRow').hidden = true;
+      refreshDynamicLabels();
+    };
+
+    // Crash recovery buttons
+    el('crashReload').onclick = () => {
+      el('crashBanner').hidden = true;
+      stopExamEngine();
+      setView('setup');
+      window.history.go(0);
+    };
+    el('crashReset').onclick = () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      el('crashBanner').hidden = true;
+      state.ownRawText = SAMPLES.mix;
+      state.activeRawText = SAMPLES.mix;
+      state.prefs = defaultPrefs();
+      state.mistakes = [];
+      state.sharedActive = false;
+      el('wordInput').value = SAMPLES.mix;
+      el('sharedBanner').hidden = true;
+      syncPrefControls();
+      refreshDynamicLabels();
+      setView('setup');
+    };
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented) return;
+      if (e.key === '?' && !dialog.open && document.activeElement?.tagName !== 'TEXTAREA' && document.activeElement?.tagName !== 'INPUT') {
+        e.preventDefault();
+        syncPrefControls();
+        dialog.showModal();
+        return;
+      }
+      if (state.view !== 'exam' || dialog.open) return;
+      if (e.key === ' ') {
+        e.preventDefault();
+        el('pauseToggle').click();
+      } else if (e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        el('repeatWord').click();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        el('nextWord').click();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        el('prevWord').click();
+      }
+    });
+
+    // Lifecycle cleanup (audio suspend + wakeLock release when hidden)
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        suspendAudio();
+        releaseWakeLock();
+      } else if (state.view === 'exam' && !state.paused) {
+        requestWakeLock();
+      }
+    });
+
+    // Load URL Hash (#q=...) if present
+    function applyHashFromUrl() {
+      const m = /(?:^#|&)q=([^&]+)/.exec(location.hash || '');
+      if (!m) return;
+      const decoded = decodeShareHash(m[1]);
+      if (!decoded) return;
+      state.sharedActive = true;
+      state.activeRawText = formatWordList(decoded.items);
+      el('wordInput').value = state.activeRawText;
+      state.prefs.intervalSec = decoded.intervalSec;
+      state.prefs.repeats = decoded.repeats;
+      state.prefs.shuffle = decoded.shuffle;
+      el('sharedBanner').hidden = false;
+      refreshDynamicLabels();
+    }
+
+    window.addEventListener('hashchange', applyHashFromUrl);
+
+    // Initialize
+    translate();
+    syncPrefControls();
+    applyHashFromUrl();
+    loadVoices();
+    if (hasTts()) {
+      try { window.speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch {
+        try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch {}
+      }
+    }
+  })();
+}
+</script>
+</body>
+</html>

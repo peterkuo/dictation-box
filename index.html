@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Dictation Box — offline bilingual dictation prompter for Chinese and English spelling tests with slow double reading, Tianzige grids, mistake notebook and link sharing.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dictation Box">
+  <meta property="og:description" content="Offline bilingual dictation prompter for Chinese & English spelling practice. Slow double reading, adjustable countdown, giant Kaiti answer grids and one-tap link sharing.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dictation Box">
+  <title>Dictation Box</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div id="crashBanner" class="crash-banner" role="alert" hidden>
+    <span data-text="crashNotice">Something went wrong.</span>
+    <button id="crashReload" type="button" data-text="crashReload">Reload</button>
+    <button id="crashReset" type="button" data-text="crashReset">Reset data</button>
+  </div>
+
+  <main>
+    <header class="topbar">
+      <div class="brand-line">
+        <strong id="appTitle" data-text="appTitle">Dictation Box</strong>
+        <span class="meta-line" dir="ltr"><span id="version">v001</span> · Beta by TaiOne</span>
+      </div>
+      <div class="top-controls">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="sharedBanner" class="shared-banner" role="status" hidden>
+      <span id="sharedLabel"></span>
+      <div class="shared-actions">
+        <button id="saveShared" type="button" data-text="saveShared">Save to my list</button>
+        <button id="dismissShared" type="button" data-text="backToMine">Back to my list</button>
+      </div>
+    </div>
+
+    <!-- Setup View -->
+    <section id="viewSetup" class="panel view-setup" aria-labelledby="setupHeading">
+      <div class="setup-head">
+        <div>
+          <h1 id="setupHeading" data-text="setupHeading">Word list</h1>
+          <p class="subtitle" data-text="setupHint">One word per line. Add a sentence or clue after “｜” to avoid homophones.</p>
+        </div>
+        <span id="wordCountBadge" class="count-badge" aria-live="polite">0</span>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Presets">
+        <button id="presetZh" type="button" class="chip-btn" data-text="presetZh">Chinese sample</button>
+        <button id="presetEn" type="button" class="chip-btn" data-text="presetEn">English sample</button>
+        <button id="presetMix" type="button" class="chip-btn" data-text="presetMix">Bilingual sample</button>
+        <button id="clearList" type="button" class="chip-btn chip-subtle" data-text="clear">Clear</button>
+      </div>
+
+      <label class="sr-only" for="wordInput" data-text="wordInputLabel">Words and clues</label>
+      <textarea id="wordInput" rows="7" spellcheck="false" autocomplete="off"
+        placeholder="銀行｜爸爸去銀行領錢&#10;長短｜這條繩子的長短剛剛好&#10;apple｜蘋果"></textarea>
+
+      <div class="control-strip">
+        <div class="stepper" role="group" aria-labelledby="intervalLabel">
+          <span id="intervalLabel" class="stepper-label" data-text="intervalLabel">Write time</span>
+          <div class="stepper-controls">
+            <button id="intervalMinus" type="button" aria-label="Decrease write time">−</button>
+            <output id="intervalValue" dir="ltr">10s</output>
+            <button id="intervalPlus" type="button" aria-label="Increase write time">+</button>
+          </div>
+        </div>
+
+        <button id="orderToggle" type="button" class="toggle-pill" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h11l-3-3M20 17H9l3 3"/>
+          </svg>
+          <span id="orderText" data-text="orderSeq">In order</span>
+        </button>
+      </div>
+
+      <p id="engineStatus" class="engine-status" role="status"></p>
+
+      <div class="primary-actions">
+        <button id="startExam" type="button" class="btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5v14l11-7z"/>
+          </svg>
+          <span data-text="startExam">Start dictation</span>
+        </button>
+      </div>
+
+      <div class="secondary-actions">
+        <button id="shareSetup" type="button" class="btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>
+          </svg>
+          <span data-text="shareList">Share link</span>
+        </button>
+        <button id="reviewMistakes" type="button" class="btn-secondary btn-mistake" disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 8v4m0 4h.01"/>
+          </svg>
+          <span id="mistakeBtnLabel">Mistakes (0)</span>
+        </button>
+      </div>
+
+      <div id="fallbackCopyBox" class="fallback-copy" hidden>
+        <label for="fallbackCopyInput" data-text="copyManualHint">Copy this link manually:</label>
+        <div class="fallback-copy-row">
+          <input id="fallbackCopyInput" type="text" readonly>
+          <button id="closeFallbackCopy" type="button" data-text="close">Close</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam View -->
+    <section id="viewExam" class="panel view-exam" hidden aria-live="polite">
+      <div class="exam-top">
+        <span id="examProgress" class="exam-progress" dir="ltr">1 / 1</span>
+        <span id="examModeBadge" class="mode-badge"></span>
+        <button id="finishEarly" type="button" class="text-btn" data-text="finishEarly">Check answers</button>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+
+      <div class="dial-stage">
+        <div id="beatRing" class="dial-ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="dial-bg" cx="100" cy="100" r="88"/>
+            <circle id="dialProgress" class="dial-fg" cx="100" cy="100" r="88"/>
+          </svg>
+          <div class="dial-core">
+            <span id="examPhase" class="exam-phase"></span>
+            <output id="examTimer" class="exam-timer" dir="ltr">10</output>
+            <span id="examSubnote" class="exam-subnote"></span>
+          </div>
+        </div>
+
+        <div id="examClueCard" class="clue-card" hidden>
+          <span class="clue-label" data-text="clueLabel">Clue</span>
+          <p id="examClueText" class="clue-text"></p>
+        </div>
+      </div>
+
+      <div class="exam-controls">
+        <button id="prevWord" type="button" class="btn-ctl" aria-label="Previous">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6"/>
+          </svg>
+          <span data-text="prevWord">Prev</span>
+        </button>
+        <button id="pauseToggle" type="button" class="btn-ctl btn-ctl-main">
+          <svg id="pauseIcon" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 6h3v12H8zM13 6h3v12h-3z"/>
+          </svg>
+          <span id="pauseText" data-text="pause">Pause</span>
+        </button>
+        <button id="repeatWord" type="button" class="btn-ctl">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 0 2.3-5.6L4 9M4 4v5h5"/>
+          </svg>
+          <span data-text="repeat">Repeat</span>
+        </button>
+        <button id="nextWord" type="button" class="btn-ctl">
+          <span data-text="nextWord">Next</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Review View -->
+    <section id="viewReview" class="panel view-review" hidden aria-labelledby="reviewHeading">
+      <div class="review-head">
+        <div>
+          <h1 id="reviewHeading" data-text="reviewHeading">Answer check</h1>
+          <p class="subtitle" data-text="reviewHint">Tap any missed item to circle it in red and save it to your mistake list.</p>
+        </div>
+        <div class="score-strip" dir="ltr">
+          <div class="score-item">
+            <span data-text="scoreTotal">Total</span>
+            <strong id="scoreTotal">0</strong>
+          </div>
+          <div class="score-item score-ok">
+            <span data-text="scoreRight">Correct</span>
+            <strong id="scoreRight">0</strong>
+          </div>
+          <div class="score-item score-wrong">
+            <span data-text="scoreWrong">Review</span>
+            <strong id="scoreWrong">0</strong>
+          </div>
+          <div class="score-item">
+            <span data-text="scoreRate">Score</span>
+            <strong id="scoreRate">0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="allRightBanner" class="all-right" hidden data-text="allRight">Every item checked clean. Well done!</div>
+
+      <div id="answerGrid" class="answer-grid" role="list"></div>
+
+      <div class="review-actions">
+        <button id="retryMistakes" type="button" class="btn-primary btn-vermilion" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 0 2.3-5.6L4 9M4 4v5h5"/>
+          </svg>
+          <span id="retryMistakesLabel">Retry mistakes (0)</span>
+        </button>
+        <button id="shareReview" type="button" class="btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>
+          </svg>
+          <span data-text="shareList">Share link</span>
+        </button>
+        <button id="restartExam" type="button" class="btn-secondary">
+          <span data-text="restartExam">Dictate again</span>
+        </button>
+        <button id="backSetup" type="button" class="btn-secondary">
+          <span data-text="backSetup">Edit list</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="submit" aria-label="Close">×</button>
+    </form>
+
+    <div class="pref-section">
+      <h3 data-text="prefsTitle">Preferences</h3>
+      <div class="pref-row">
+        <label for="prefRepeats" data-text="prefRepeats">Read count</label>
+        <select id="prefRepeats">
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+          <option value="3">3×</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <label for="prefRateZh" data-text="prefRateZh">Chinese speed</label>
+        <select id="prefRateZh">
+          <option value="0.65">0.65×</option>
+          <option value="0.75">0.75×</option>
+          <option value="0.85">0.85×</option>
+          <option value="1">1.0×</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <label for="prefRateEn" data-text="prefRateEn">English speed</label>
+        <select id="prefRateEn">
+          <option value="0.7">0.70×</option>
+          <option value="0.8">0.80×</option>
+          <option value="0.9">0.90×</option>
+          <option value="1">1.0×</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <label for="prefSound" data-text="prefSound">Chime cues</label>
+        <input id="prefSound" type="checkbox" checked>
+      </div>
+      <div class="pref-row">
+        <label for="prefBeatOnly" data-text="prefBeatOnly">Silent beat mode</label>
+        <input id="prefBeatOnly" type="checkbox">
+      </div>
+      <div class="pref-row">
+        <label for="prefVoiceZh" data-text="prefVoiceZh">Chinese voice</label>
+        <select id="prefVoiceZh"></select>
+      </div>
+      <div class="pref-row">
+        <label for="prefVoiceEn" data-text="prefVoiceEn">English voice</label>
+        <select id="prefVoiceEn"></select>
+      </div>
+      <div class="pref-buttons">
+        <button id="testAudio" type="button" data-text="testAudio">Test voice &amp; chime</button>
+        <button id="clearMistakes" type="button" data-text="clearMistakes">Clear mistake list</button>
+      </div>
+      <p id="undoRow" class="undo-row" hidden>
+        <span data-text="undoCleared">Mistake list cleared.</span>
+        <button id="undoClear" type="button" data-text="undo">Undo</button>
+      </p>
+    </div>
+
+    <div class="guide-section">
+      <h3 data-text="howToTitle">How it works</h3>
+      <p data-text="howToFormat"></p>
+      <p data-text="howToBeat"></p>
+      <p data-text="howToKeys"></p>
+      <p data-text="howToPrivacy"></p>
+      <p data-text="howToScreen"></p>
+    </div>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="dictation-box.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore more apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=dictation-box&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+</body>
+</html>
