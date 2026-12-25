@@ -42,10 +42,14 @@ node tools/preview.mjs
 
 ## GitHub 儲存庫、分支、Pages 來源、正式網址
 
-- 儲存庫：`peterkuo/dictation-box`（Public，預設分支 `main`）
-- Pages 來源：`main` 根目錄 `/`
+- 儲存庫：`https://github.com/peterkuo/dictation-box`（Public，預設分支 `main`）
+- 首次發布提交：`8f36389e4c63a0594fe3dc9d7bc2444809015733`（`v001 · Beta`）
+- Pages 來源：`main` 根目錄 `/`（`https_enforced: true`, `public: true`）
 - 正式網址：`https://peterkuo.github.io/dictation-box/`
-- 發布狀態：（發布後更新此段）
+- Pages 建置狀態：`status=built`（`commit: 8f36389e4c63a0594fe3dc9d7bc2444809015733`，`updated_at: 2026-12-25T10:41:54Z`，無錯誤）
+- 公開目錄投遞箱：`directory_queue` `id: 36`（`status: pending`，等待 `webApps` PR 窗口 `flush` 合併上線）
+- 本機測試清單：`catalog.local` 已登記 `dictation-box`（「國英聽寫考官」）
+- 線上 HTTP 查核備註：本機 CLI 環境直連 `peterkuo.github.io` 發生逾時（`gh api` 正常），故實際瀏覽器開啟與 HTTP 200 留待外網／實機確認。
 
 ## 已測項目與結果、實機待測項目
 
