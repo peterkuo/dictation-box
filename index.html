@@ -36,7 +36,7 @@
     <header class="topbar">
       <div class="brand-line">
         <strong id="appTitle" data-text="appTitle">Dictation Box</strong>
-        <span class="meta-line" dir="ltr"><span id="version">v001</span> · Beta by TaiOne</span>
+        <span class="meta-line" dir="ltr"><span id="version">v002</span> · Beta by TaiOne</span>
       </div>
       <div class="top-controls">
         <select id="language" aria-label="Language"></select>
@@ -62,15 +62,18 @@
         <span id="wordCountBadge" class="count-badge" aria-live="polite">0</span>
       </div>
 
-      <div class="preset-row" role="group" aria-label="Presets">
-        <button id="presetZh" type="button" class="chip-btn" data-text="presetZh">Chinese sample</button>
-        <button id="presetEn" type="button" class="chip-btn" data-text="presetEn">English sample</button>
-        <button id="presetMix" type="button" class="chip-btn" data-text="presetMix">Bilingual sample</button>
+      <div class="preset-bar">
+        <button id="presetToggle" type="button" class="chip-btn" aria-expanded="false" aria-controls="presetGroup" data-text="samplesToggle">Samples ▾</button>
+        <div id="presetGroup" class="preset-row" role="group" aria-label="Presets" hidden>
+          <button id="presetZh" type="button" class="chip-btn" data-text="presetZh">Chinese sample</button>
+          <button id="presetEn" type="button" class="chip-btn" data-text="presetEn">English sample</button>
+          <button id="presetMix" type="button" class="chip-btn" data-text="presetMix">Bilingual sample</button>
+        </div>
         <button id="clearList" type="button" class="chip-btn chip-subtle" data-text="clear">Clear</button>
       </div>
 
       <label class="sr-only" for="wordInput" data-text="wordInputLabel">Words and clues</label>
-      <textarea id="wordInput" rows="7" spellcheck="false" autocomplete="off"
+      <textarea id="wordInput" rows="5" spellcheck="false" autocomplete="off"
         placeholder="銀行｜爸爸去銀行領錢&#10;長短｜這條繩子的長短剛剛好&#10;apple｜蘋果"></textarea>
 
       <div class="control-strip">
@@ -91,7 +94,7 @@
         </button>
       </div>
 
-      <p id="engineStatus" class="engine-status" role="status"></p>
+      <p id="engineStatus" class="engine-status" role="status" hidden></p>
 
       <div class="primary-actions">
         <button id="startExam" type="button" class="btn-primary">
@@ -215,6 +218,11 @@
 
       <div id="allRightBanner" class="all-right" hidden data-text="allRight">Every item checked clean. Well done!</div>
 
+      <div id="graduateBanner" class="graduate-banner" hidden>
+        <span id="graduateLabel"></span>
+        <button id="graduateMistakes" type="button" class="btn-graduate" data-text="graduateAction">Remove from mistakes</button>
+      </div>
+
       <div id="answerGrid" class="answer-grid" role="list"></div>
 
       <div class="review-actions">
@@ -240,7 +248,10 @@
     </section>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite" hidden>
+    <span id="toastMessage"></span>
+    <button id="toastUndo" type="button" class="toast-undo" data-text="undo" hidden>Undo</button>
+  </div>
 
   <dialog id="helpDialog" aria-labelledby="guide">
     <form method="dialog" class="dialog-head">
@@ -294,12 +305,15 @@
       </div>
       <div class="pref-buttons">
         <button id="testAudio" type="button" data-text="testAudio">Test voice &amp; chime</button>
-        <button id="clearMistakes" type="button" data-text="clearMistakes">Clear mistake list</button>
       </div>
-      <p id="undoRow" class="undo-row" hidden>
-        <span data-text="undoCleared">Mistake list cleared.</span>
-        <button id="undoClear" type="button" data-text="undo">Undo</button>
-      </p>
+      <div class="danger-zone">
+        <span class="danger-title" data-text="dangerTitle">Mistake notebook</span>
+        <button id="clearMistakes" type="button" class="btn-danger-subtle" data-text="clearMistakes">Clear mistake list</button>
+        <p id="undoRow" class="undo-row" hidden>
+          <span data-text="undoCleared">Mistake list cleared.</span>
+          <button id="undoClear" type="button" data-text="undo">Undo</button>
+        </p>
+      </div>
     </div>
 
     <div class="guide-section">

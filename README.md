@@ -4,7 +4,7 @@ An offline-ready bilingual dictation prompter for Chinese and English spelling t
 
 Live site: [https://peterkuo.github.io/dictation-box/](https://peterkuo.github.io/dictation-box/)
 
-> Status: **v001 · Beta** — core workflow verified and ready for real-world classroom/home testing.
+> Status: **v002 · Beta** — core workflow verified and ready for real-world classroom/home testing.
 
 ## Features
 

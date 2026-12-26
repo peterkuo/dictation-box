@@ -35,7 +35,10 @@ function maskClue(word, clue) {
   if (!word) return clue;
   const blank = detectItemLang(word) === 'zh' ? '＿'.repeat(Math.min(Math.max(word.length, 2), 6)) : '______';
   try {
-    const re = new RegExp(escapeRegExp(word), 'gi');
+    const escaped = escapeRegExp(word);
+    const prefix = /^[A-Za-z0-9]/.test(word) ? '\\b' : '';
+    const suffix = /[A-Za-z0-9]$/.test(word) ? '\\b' : '';
+    const re = new RegExp(`${prefix}${escaped}${suffix}`, 'gi');
     return clue.replace(re, blank);
   } catch {
     return clue;
@@ -143,102 +146,17 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       ].join('\n')
     };
 
-    const uiText = {
-      en: {
-        itemsCount: n => `${n} items`,
-        mistakeCount: n => `Mistakes (${n})`,
-        retryMistakes: n => `Retry mistakes (${n})`,
-        sharedLoaded: n => `Loaded shared list (${n} items)`,
-        engineSpeech: (zh, en) => `Voice ready · ZH ${zh ? 'OK' : 'N/A'} · EN ${en ? 'OK' : 'N/A'}`,
-        engineFallback: 'No voice engine found on this device. Switching to silent beat cues automatically.',
-        engineManualBeat: 'Silent beat mode is enabled in Help (?).',
-        modeSpeech: 'Voice + Timer',
-        modeBeat: 'Silent Beat',
-        phaseRead: (k, total) => `Reading ${k} / ${total}`,
-        phaseClue: 'Clue sentence',
-        phaseWrite: 'Write now',
-        phasePaused: 'Paused',
-        phaseWait: 'Next…',
-        subSpeech: 'Listen carefully',
-        subBeat: 'Follow the beat',
-        subWrite: 'Write on paper',
-        markWrong: 'Mark wrong',
-        markedWrong: 'Missed',
-        speakAria: w => `Read ${w}`,
-        copied: 'Share link copied.',
-        sharedDone: 'Share sheet opened.',
-        copyFailed: 'Copy the link below manually.',
-        emptyWarn: 'Add at least one word first.',
-        savedMine: 'Saved to your list.',
-        testPhraseZh: '你好，這是聽寫測試',
-        testPhraseEn: 'Hello, ready for dictation.',
-        voiceAuto: 'Auto',
-        clearedUndo: 'Cleared. Tap Undo to restore.'
-      },
-      'zh-TW': {
-        itemsCount: n => `共 ${n} 題`,
-        mistakeCount: n => `錯字複考 (${n})`,
-        retryMistakes: n => `複考錯字 (${n})`,
-        sharedLoaded: n => `已載入分享的考題（共 ${n} 題）`,
-        engineSpeech: (zh, en) => `本機語音就緒 · 中文${zh ? '可用' : '缺'} · 英文${en ? '可用' : '缺'}`,
-        engineFallback: '目前裝置無可用語音引擎，已自動改用「無聲節拍提示模式」。',
-        engineManualBeat: '已手動開啟無聲節拍模式（可在「？」關閉）。',
-        modeSpeech: '語音朗讀',
-        modeBeat: '無聲節拍',
-        phaseRead: (k, total) => `第 ${k} / ${total} 遍`,
-        phaseClue: '例句提示',
-        phaseWrite: '請書寫',
-        phasePaused: '已暫停',
-        phaseWait: '準備中',
-        subSpeech: '專心聽題',
-        subBeat: '跟著節拍寫',
-        subWrite: '拿起紙筆寫下來',
-        markWrong: '圈錯字',
-        markedWrong: '錯字',
-        speakAria: w => `重唸 ${w}`,
-        copied: '已複製考題連結，可貼給全班 LINE 群組。',
-        sharedDone: '已開啟分享面板。',
-        copyFailed: '無法自動複製，請手動複製下方連結。',
-        emptyWarn: '請先輸入至少一題聽寫詞語。',
-        savedMine: '已存為我的題庫。',
-        testPhraseZh: '你好，準備開始聽寫囉。',
-        testPhraseEn: 'Hello, ready for dictation.',
-        voiceAuto: '自動選擇',
-        clearedUndo: '已清空錯字本，可按復原救回。'
-      },
-      'zh-CN': {
-        itemsCount: n => `共 ${n} 题`,
-        mistakeCount: n => `错字复考 (${n})`,
-        retryMistakes: n => `复考错字 (${n})`,
-        sharedLoaded: n => `已载入分享的考题（共 ${n} 题）`,
-        engineSpeech: (zh, en) => `本地语音就绪 · 中文${zh ? '可用' : '缺'} · 英文${en ? '可用' : '缺'}`,
-        engineFallback: '当前设备无可用语音引擎，已自动切换为“无声节拍提示模式”。',
-        engineManualBeat: '已手动开启无声节拍模式（可在“？”关闭）。',
-        modeSpeech: '语音朗读',
-        modeBeat: '无声节拍',
-        modeCount: '',
-        phaseRead: (k, total) => `第 ${k} / ${total} 遍`,
-        phaseClue: '例句提示',
-        phaseWrite: '请书写',
-        phasePaused: '已暂停',
-        phaseWait: '准备中',
-        subSpeech: '专心听题',
-        subBeat: '跟着节拍写',
-        subWrite: '拿起纸笔写下来',
-        markWrong: '圈错字',
-        markedWrong: '错字',
-        speakAria: w => `重读 ${w}`,
-        copied: '已复制考题链接。',
-        sharedDone: '已打开分享面板。',
-        copyFailed: '无法自动复制，请手动复制下方链接。',
-        emptyWarn: '请先输入至少一题。',
-        savedMine: '已存为我的题库。',
-        testPhraseZh: '你好，准备开始听写。',
-        testPhraseEn: 'Hello, ready for dictation.',
-        voiceAuto: '自动选择',
-        clearedUndo: '已清空错字本，可撤销恢复。'
+    function t(key, vars) {
+      const code = document.documentElement.lang;
+      const dict = messages[code] || messages.en;
+      let str = dict[key] ?? messages.en[key] ?? key;
+      if (vars) {
+        for (const [k, v] of Object.entries(vars)) {
+          str = str.replaceAll(`{${k}}`, String(v));
+        }
       }
-    };
+      return str;
+    }
 
     const defaultPrefs = () => ({
       intervalSec: 10,
@@ -295,15 +213,10 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           schemaVersion: SCHEMA_VERSION,
           rawText: state.ownRawText,
-          prefs: state.prefs,
+          prefs: state.sharedActive && state.ownPrefs ? state.ownPrefs : state.prefs,
           mistakes: state.mistakes
         }));
       } catch { /* Private mode or quota full: keep working in memory */ }
-    }
-
-    function getUi() {
-      const code = document.documentElement.lang;
-      return uiText[code] || uiText.en;
     }
 
     const saved = readStorage();
@@ -311,14 +224,18 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       ownRawText: saved ? saved.rawText : SAMPLES.mix,
       activeRawText: saved ? saved.rawText : SAMPLES.mix,
       prefs: saved ? saved.prefs : defaultPrefs(),
+      ownPrefs: null,
       mistakes: saved ? saved.mistakes : [],
       undoMistakes: null,
       sharedActive: false,
+      presetsExpanded: false,
       view: 'setup', // 'setup' | 'exam' | 'review'
       examItems: [],
       examIndex: 0,
       wrongSet: new Set(),
+      preExistingMistakeCounts: new Map(),
       paused: false,
+      pausedDuringSpeech: false,
       runToken: 0,
       countdownTimer: null,
       countdownRemaining: 0,
@@ -328,6 +245,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       audioCtx: null,
       wakeLock: null,
       toastTimer: null,
+      toastUndoAction: null,
       activeDialogOpen: false
     };
 
@@ -422,15 +340,50 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       state.wakeLock = null;
     }
 
-    // Toast (overlay, never shifts layout)
-    function showToast(msg) {
+    // Toast (Top Layer popover, supports optional Undo button, never shifts layout)
+    function hideToast() {
       const node = el('toast');
-      if (!node || !msg) return;
-      node.textContent = msg;
-      node.hidden = false;
+      if (!node) return;
       clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => { node.hidden = true; }, 1800);
+      state.toastUndoAction = null;
+      try {
+        if (typeof node.hidePopover === 'function' && node.matches(':popover-open')) {
+          node.hidePopover();
+        }
+      } catch { /* ignore */ }
+      node.hidden = true;
     }
+
+    function showToast(msg, options = {}) {
+      const node = el('toast');
+      const msgNode = el('toastMessage');
+      const undoBtn = el('toastUndo');
+      if (!node || !msgNode || !msg) return;
+      msgNode.textContent = msg;
+      state.toastUndoAction = typeof options.onUndo === 'function' ? options.onUndo : null;
+      if (undoBtn) {
+        undoBtn.hidden = !state.toastUndoAction;
+        undoBtn.textContent = t('undo');
+      }
+      node.hidden = false;
+      try {
+        if (typeof node.showPopover === 'function' && !node.matches(':popover-open')) {
+          node.showPopover();
+        }
+      } catch { /* fallback to fixed overlay */ }
+      clearTimeout(state.toastTimer);
+      const duration = state.toastUndoAction ? 5000 : 2000;
+      state.toastTimer = setTimeout(hideToast, duration);
+    }
+
+    el('toastUndo').onclick = () => {
+      const fn = state.toastUndoAction;
+      hideToast();
+      if (typeof fn === 'function') {
+        fn();
+        showToast(t('restored'));
+      }
+    };
 
     // Speech Synthesis detection & helpers
     const hasTts = () => typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
@@ -473,11 +426,10 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     }
 
     function populateVoiceSelects() {
-      const ui = getUi();
       const fill = (selectEl, filterRe, current) => {
         if (!selectEl) return;
         selectEl.replaceChildren();
-        selectEl.add(new Option(ui.voiceAuto, ''));
+        selectEl.add(new Option(t('voiceAuto'), ''));
         const list = state.voices.filter(v => filterRe.test(v.lang));
         for (const v of list) {
           selectEl.add(new Option(`${v.name} (${v.lang})`, v.name));
@@ -491,21 +443,21 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     function updateEngineStatus() {
       const node = el('engineStatus');
       if (!node) return;
-      const ui = getUi();
       if (state.prefs.beatOnly) {
-        node.textContent = ui.engineManualBeat;
+        node.textContent = t('engineManualBeat');
         node.classList.add('is-fallback');
+        node.hidden = false;
         return;
       }
       if (!hasTts() || state.voices.length === 0) {
-        node.textContent = ui.engineFallback;
+        node.textContent = t('engineFallback');
         node.classList.add('is-fallback');
+        node.hidden = false;
         return;
       }
-      const hasZh = Boolean(pickVoice('zh'));
-      const hasEn = Boolean(pickVoice('en'));
-      node.textContent = ui.engineSpeech(hasZh, hasEn);
+      node.textContent = '';
       node.classList.remove('is-fallback');
+      node.hidden = true;
     }
 
     function cancelSpeech() {
@@ -526,7 +478,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           clearTimeout(guard);
           resolve();
         };
-        const guard = setTimeout(done, Math.max(3500, text.length * 650));
+        const guard = setTimeout(done, Math.max(5500, text.length * 750));
         try {
           const utt = new window.SpeechSynthesisUtterance(text);
           const voice = pickVoice(langType);
@@ -577,21 +529,30 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       refreshDynamicLabels();
     }
 
+    function syncPresetVisibility() {
+      const hasContent = el('wordInput').value.trim().length > 0;
+      const expanded = !hasContent || state.presetsExpanded;
+      el('presetGroup').hidden = !expanded;
+      el('presetToggle').hidden = !hasContent;
+      el('presetToggle').setAttribute('aria-expanded', String(expanded));
+      el('clearList').disabled = !hasContent;
+    }
+
     function refreshDynamicLabels() {
-      const ui = getUi();
-      const t = messages[document.documentElement.lang];
+      const dict = messages[document.documentElement.lang] || messages.en;
       const items = parseWordList(el('wordInput').value);
-      el('wordCountBadge').textContent = ui.itemsCount(items.length);
+      el('wordCountBadge').textContent = t('itemsCount', { n: items.length });
       el('intervalValue').textContent = `${state.prefs.intervalSec}s`;
       el('orderToggle').setAttribute('aria-pressed', String(state.prefs.shuffle));
-      el('orderText').textContent = state.prefs.shuffle ? t.orderShuffle : t.orderSeq;
-      el('mistakeBtnLabel').textContent = ui.mistakeCount(state.mistakes.length);
+      el('orderText').textContent = state.prefs.shuffle ? dict.orderShuffle : dict.orderSeq;
+      el('mistakeBtnLabel').textContent = t('mistakeCount', { n: state.mistakes.length });
       el('reviewMistakes').disabled = state.mistakes.length === 0;
-      el('sharedLabel').textContent = ui.sharedLoaded(parseWordList(state.activeRawText).length);
+      el('sharedLabel').textContent = t('sharedLoaded', { n: parseWordList(state.activeRawText).length });
+      syncPresetVisibility();
       updateEngineStatus();
       if (state.view === 'exam') {
-        el('examModeBadge').textContent = isSilentBeatMode() ? ui.modeBeat : ui.modeSpeech;
-        el('pauseText').textContent = state.paused ? t.resume : t.pause;
+        el('examModeBadge').textContent = isSilentBeatMode() ? t('modeBeat') : t('modeSpeech');
+        el('pauseText').textContent = state.paused ? dict.resume : dict.pause;
       }
       if (state.view === 'review') renderReview();
     }
@@ -682,9 +643,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       stopExamEngine();
       const token = state.runToken;
       state.paused = false;
-      const t = messages[document.documentElement.lang];
-      const ui = getUi();
-      el('pauseText').textContent = t.pause;
+      state.pausedDuringSpeech = false;
+      const dict = messages[document.documentElement.lang] || messages.en;
+      el('pauseText').textContent = dict.pause;
       setPauseIcon(false);
 
       const item = state.examItems[state.examIndex];
@@ -696,7 +657,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       const total = state.examItems.length;
       el('examProgress').textContent = `${state.examIndex + 1} / ${total}`;
       el('progressBar').style.width = `${((state.examIndex + 1) / total) * 100}%`;
-      el('examModeBadge').textContent = isSilentBeatMode() ? ui.modeBeat : ui.modeSpeech;
+      el('examModeBadge').textContent = isSilentBeatMode() ? t('modeBeat') : t('modeSpeech');
+      el('prevWord').disabled = state.examIndex === 0;
 
       // Masked clue (never spoils the target word!)
       if (item.clue) {
@@ -716,9 +678,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
       for (let r = 1; r <= repeats; r++) {
         if (token !== state.runToken) return;
-        el('examPhase').textContent = ui.phaseRead(r, repeats);
+        el('examPhase').textContent = t('phaseRead', { k: r, total: repeats });
         el('examTimer').textContent = `${r}`;
-        el('examSubnote').textContent = beatOnly ? ui.subBeat : ui.subSpeech;
+        el('examSubnote').textContent = beatOnly ? t('subBeat') : t('subSpeech');
         chime.read();
         triggerBeatPulse();
 
@@ -728,15 +690,12 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           const scale = r === 1 ? 1 : 0.92;
           await speakText(item.word, langType, scale);
           if (token !== state.runToken) return;
-          while (state.paused && token === state.runToken) {
-            if (!(await sleepAbortable(150, token))) return;
-          }
         }
 
         // Read context clue after the first pass to clarify homophones/polyphones
         if (r === 1 && item.clue) {
           if (!(await sleepAbortable(420, token))) return;
-          el('examPhase').textContent = ui.phaseClue;
+          el('examPhase').textContent = t('phaseClue');
           triggerBeatPulse();
           if (beatOnly) {
             if (!(await sleepAbortable(1300, token))) return;
@@ -759,12 +718,11 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     }
 
     function startCountdown(seconds, token) {
-      const ui = getUi();
       state.countdownTotal = Math.max(1, seconds);
       state.countdownRemaining = seconds;
       state.countdownEndAt = Date.now() + seconds * 1000;
-      el('examPhase').textContent = ui.phaseWrite;
-      el('examSubnote').textContent = ui.subWrite;
+      el('examPhase').textContent = t('phaseWrite');
+      el('examSubnote').textContent = t('subWrite');
       let lastWhole = Math.ceil(seconds);
       el('examTimer').textContent = String(lastWhole).padStart(2, '0');
       updateDial(1);
@@ -798,10 +756,14 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }, 100);
     }
 
+    function mistakeKey(item) {
+      return `${item.word}\u0000${item.clue || ''}`;
+    }
+
     function startExam(itemsInput) {
       const rawItems = itemsInput || parseWordList(el('wordInput').value);
       if (rawItems.length === 0) {
-        showToast(getUi().emptyWarn);
+        showToast(t('emptyWarn'));
         el('wordInput').focus();
         return;
       }
@@ -816,7 +778,12 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       state.examItems = list;
       state.examIndex = 0;
       state.wrongSet = new Set();
+      state.preExistingMistakeCounts = new Map();
+      for (const m of state.mistakes) {
+        state.preExistingMistakeCounts.set(mistakeKey(m), m.count);
+      }
       state.paused = false;
+      state.pausedDuringSpeech = false;
       setView('exam');
       requestWakeLock();
       runCurrentWord();
@@ -831,13 +798,18 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     }
 
     function syncMistakeRecord(item, isWrong) {
-      const key = `${item.word}\u0000${item.clue || ''}`;
-      const idx = state.mistakes.findIndex(m => `${m.word}\u0000${m.clue || ''}` === key);
+      const key = mistakeKey(item);
+      const idx = state.mistakes.findIndex(m => mistakeKey(m) === key);
+      const preCount = state.preExistingMistakeCounts.get(key);
       if (isWrong) {
-        if (idx === -1) state.mistakes.push({ word: item.word, clue: item.clue || '', count: 1 });
-        else state.mistakes[idx].count += 1;
+        if (idx === -1) state.mistakes.push({ word: item.word, clue: item.clue || '', count: (preCount || 0) + 1 });
+        else state.mistakes[idx].count = (preCount || state.mistakes[idx].count) + 1;
       } else if (idx !== -1) {
-        state.mistakes.splice(idx, 1);
+        if (preCount !== undefined) {
+          state.mistakes[idx].count = preCount;
+        } else {
+          state.mistakes.splice(idx, 1);
+        }
       }
       writeStorage();
     }
@@ -865,8 +837,21 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       return frag;
     }
 
+    function getGraduableMistakes() {
+      const savedKeys = new Set(state.mistakes.map(mistakeKey));
+      const seen = new Set();
+      const result = [];
+      state.examItems.forEach((item, index) => {
+        const key = mistakeKey(item);
+        if (!state.wrongSet.has(index) && savedKeys.has(key) && !seen.has(key)) {
+          seen.add(key);
+          result.push(key);
+        }
+      });
+      return result;
+    }
+
     function renderReview() {
-      const ui = getUi();
       const total = state.examItems.length;
       const wrongCount = state.wrongSet.size;
       const rightCount = Math.max(0, total - wrongCount);
@@ -878,13 +863,24 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       el('scoreRate').textContent = `${rate}%`;
       el('allRightBanner').hidden = !(total > 0 && wrongCount === 0);
 
+      const graduable = getGraduableMistakes();
+      const gradBanner = el('graduateBanner');
+      if (graduable.length > 0) {
+        gradBanner.hidden = false;
+        el('graduateLabel').textContent = t('graduateNotice', { n: graduable.length });
+      } else {
+        gradBanner.hidden = true;
+      }
+
       const retryBtn = el('retryMistakes');
       if (wrongCount > 0) {
         retryBtn.hidden = false;
-        el('retryMistakesLabel').textContent = ui.retryMistakes(wrongCount);
+        retryBtn.className = 'btn-primary btn-vermilion';
+        el('retryMistakesLabel').textContent = t('retrySessionMistakes', { n: wrongCount });
       } else if (state.mistakes.length > 0) {
         retryBtn.hidden = false;
-        el('retryMistakesLabel').textContent = ui.retryMistakes(state.mistakes.length);
+        retryBtn.className = 'btn-secondary btn-mistake';
+        el('retryMistakesLabel').textContent = t('practiceSavedMistakes', { n: state.mistakes.length });
       } else {
         retryBtn.hidden = true;
       }
@@ -912,7 +908,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         const speakBtn = document.createElement('button');
         speakBtn.type = 'button';
         speakBtn.className = 'card-speak';
-        speakBtn.setAttribute('aria-label', ui.speakAria(item.word));
+        speakBtn.setAttribute('aria-label', t('speakAria', { w: item.word }));
         const spkSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         spkSvg.setAttribute('viewBox', '0 0 24 24');
         spkSvg.setAttribute('class', 'icon');
@@ -931,7 +927,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         markBtn.type = 'button';
         markBtn.className = 'mark-btn';
         markBtn.setAttribute('aria-pressed', String(isWrong));
-        markBtn.textContent = isWrong ? ui.markedWrong : ui.markWrong;
+        markBtn.textContent = isWrong ? t('markedWrong') : t('markWrong');
 
         const toggleWrong = () => {
           const next = !state.wrongSet.has(index);
@@ -944,7 +940,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           }
           syncMistakeRecord(item, next);
           renderReview();
-          el('mistakeBtnLabel').textContent = ui.mistakeCount(state.mistakes.length);
+          el('mistakeBtnLabel').textContent = t('mistakeCount', { n: state.mistakes.length });
           el('reviewMistakes').disabled = state.mistakes.length === 0;
         };
 
@@ -976,10 +972,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
     // Share URL builder
     async function shareCurrentList(itemsInput) {
-      const ui = getUi();
       const items = itemsInput || parseWordList(el('wordInput').value);
       if (items.length === 0) {
-        showToast(ui.emptyWarn);
+        showToast(t('emptyWarn'));
         return;
       }
       const hash = encodeShareHash(items, state.prefs);
@@ -987,12 +982,12 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         ? 'https://peterkuo.github.io/dictation-box/'
         : `${location.origin}${location.pathname}`;
       const shareUrl = `${base}#q=${hash}`;
-      const title = messages[document.documentElement.lang].appTitle;
+      const title = (messages[document.documentElement.lang] || messages.en).appTitle;
 
       if (typeof navigator.share === 'function') {
         try {
           await navigator.share({ title, url: shareUrl });
-          showToast(ui.sharedDone);
+          showToast(t('sharedDone'));
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
@@ -1003,7 +998,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
           await navigator.clipboard.writeText(shareUrl);
           el('fallbackCopyBox').hidden = true;
-          showToast(ui.copied);
+          showToast(t('copied'));
           return;
         }
       } catch { /* Fall through to manual copy input */ }
@@ -1016,7 +1011,52 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         input.focus();
         input.select();
       }
-      showToast(ui.copyFailed);
+      showToast(t('copyFailed'));
+    }
+
+    // Undoable list replacement / clearing (R099)
+    function applyListChange(nextText, { clearShared = false, toastKey = 'listReplacedUndo' } = {}) {
+      const prevActive = el('wordInput').value;
+      const prevOwn = state.ownRawText;
+      const prevShared = state.sharedActive;
+      const prevOwnPrefs = state.ownPrefs ? { ...state.ownPrefs } : null;
+      const prevPrefs = { ...state.prefs };
+      const hadContent = prevActive.trim().length > 0 && prevActive !== nextText;
+
+      if (clearShared && state.sharedActive) {
+        state.sharedActive = false;
+        el('sharedBanner').hidden = true;
+        if (state.ownPrefs) {
+          state.prefs = { ...state.ownPrefs };
+          state.ownPrefs = null;
+          syncPrefControls();
+        }
+      }
+      state.activeRawText = nextText;
+      el('wordInput').value = nextText;
+      if (!state.sharedActive) {
+        state.ownRawText = nextText;
+        writeStorage();
+      }
+      state.presetsExpanded = false;
+      refreshDynamicLabels();
+
+      if (hadContent) {
+        showToast(t(toastKey), {
+          onUndo: () => {
+            state.sharedActive = prevShared;
+            state.ownRawText = prevOwn;
+            state.activeRawText = prevActive;
+            state.ownPrefs = prevOwnPrefs;
+            state.prefs = prevPrefs;
+            el('sharedBanner').hidden = !prevShared;
+            el('wordInput').value = prevActive;
+            syncPrefControls();
+            writeStorage();
+            refreshDynamicLabels();
+          }
+        });
+      }
     }
 
     // Bind Setup controls
@@ -1030,38 +1070,15 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       refreshDynamicLabels();
     });
 
-    el('presetZh').onclick = () => {
-      state.sharedActive = false;
-      el('sharedBanner').hidden = true;
-      state.ownRawText = state.activeRawText = SAMPLES.zh;
-      el('wordInput').value = SAMPLES.zh;
-      writeStorage();
-      refreshDynamicLabels();
+    el('presetToggle').onclick = () => {
+      state.presetsExpanded = !state.presetsExpanded;
+      syncPresetVisibility();
     };
-    el('presetEn').onclick = () => {
-      state.sharedActive = false;
-      el('sharedBanner').hidden = true;
-      state.ownRawText = state.activeRawText = SAMPLES.en;
-      el('wordInput').value = SAMPLES.en;
-      writeStorage();
-      refreshDynamicLabels();
-    };
-    el('presetMix').onclick = () => {
-      state.sharedActive = false;
-      el('sharedBanner').hidden = true;
-      state.ownRawText = state.activeRawText = SAMPLES.mix;
-      el('wordInput').value = SAMPLES.mix;
-      writeStorage();
-      refreshDynamicLabels();
-    };
+    el('presetZh').onclick = () => applyListChange(SAMPLES.zh, { clearShared: true, toastKey: 'listReplacedUndo' });
+    el('presetEn').onclick = () => applyListChange(SAMPLES.en, { clearShared: true, toastKey: 'listReplacedUndo' });
+    el('presetMix').onclick = () => applyListChange(SAMPLES.mix, { clearShared: true, toastKey: 'listReplacedUndo' });
     el('clearList').onclick = () => {
-      el('wordInput').value = '';
-      state.activeRawText = '';
-      if (!state.sharedActive) {
-        state.ownRawText = '';
-        writeStorage();
-      }
-      refreshDynamicLabels();
+      applyListChange('', { clearShared: false, toastKey: 'listClearedUndo' });
       el('wordInput').focus();
     };
 
@@ -1092,15 +1109,21 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     el('saveShared').onclick = () => {
       state.ownRawText = el('wordInput').value;
       state.sharedActive = false;
+      state.ownPrefs = null;
       el('sharedBanner').hidden = true;
       writeStorage();
-      showToast(getUi().savedMine);
+      showToast(t('savedMine'));
     };
     el('dismissShared').onclick = () => {
       state.sharedActive = false;
       el('sharedBanner').hidden = true;
       state.activeRawText = state.ownRawText;
       el('wordInput').value = state.ownRawText;
+      if (state.ownPrefs) {
+        state.prefs = { ...state.ownPrefs };
+        state.ownPrefs = null;
+        syncPrefControls();
+      }
       if (location.protocol !== 'file:' && location.hash) {
         history.replaceState(null, '', location.pathname + location.search);
       }
@@ -1109,23 +1132,27 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
     // Bind Exam controls
     el('pauseToggle').onclick = () => {
-      const t = messages[document.documentElement.lang];
-      const ui = getUi();
+      const dict = messages[document.documentElement.lang] || messages.en;
       state.paused = !state.paused;
       if (state.paused) {
+        if (!state.countdownTimer) {
+          state.pausedDuringSpeech = true;
+          state.runToken++;
+        }
         cancelSpeech();
         releaseWakeLock();
-        el('examPhase').textContent = ui.phasePaused;
-        el('pauseText').textContent = t.resume;
+        el('examPhase').textContent = t('phasePaused');
+        el('pauseText').textContent = dict.resume;
         setPauseIcon(true);
       } else {
         requestWakeLock();
-        el('pauseText').textContent = t.pause;
+        el('pauseText').textContent = dict.pause;
         setPauseIcon(false);
-        if (state.countdownTimer) {
+        if (state.countdownTimer && !state.pausedDuringSpeech) {
           state.countdownEndAt = Date.now() + state.countdownRemaining * 1000;
-          el('examPhase').textContent = ui.phaseWrite;
+          el('examPhase').textContent = t('phaseWrite');
         } else {
+          state.pausedDuringSpeech = false;
           runCurrentWord();
         }
       }
@@ -1136,13 +1163,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       runCurrentWord();
     };
     el('prevWord').onclick = () => {
-      if (state.view !== 'exam') return;
-      if (state.examIndex > 0) {
-        state.examIndex--;
-        runCurrentWord();
-      } else {
-        runCurrentWord();
-      }
+      if (state.view !== 'exam' || state.examIndex <= 0) return;
+      state.examIndex--;
+      runCurrentWord();
     };
     el('nextWord').onclick = () => {
       if (state.view !== 'exam') return;
@@ -1156,6 +1179,26 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     el('finishEarly').onclick = () => finishExam();
 
     // Bind Review controls
+    el('graduateMistakes').onclick = () => {
+      const keys = getGraduableMistakes();
+      if (keys.length === 0) return;
+      const keySet = new Set(keys);
+      const prevMistakes = state.mistakes.map(m => ({ ...m }));
+      state.mistakes = state.mistakes.filter(m => !keySet.has(mistakeKey(m)));
+      for (const k of keys) state.preExistingMistakeCounts.delete(k);
+      writeStorage();
+      renderReview();
+      refreshDynamicLabels();
+      showToast(t('graduatedUndo', { n: keys.length }), {
+        onUndo: () => {
+          state.mistakes = prevMistakes;
+          for (const m of prevMistakes) state.preExistingMistakeCounts.set(mistakeKey(m), m.count);
+          writeStorage();
+          if (state.view === 'review') renderReview();
+          refreshDynamicLabels();
+        }
+      });
+    };
     el('retryMistakes').onclick = () => {
       const sessionWrong = state.examItems.filter((_, i) => state.wrongSet.has(i));
       startExam(sessionWrong.length > 0 ? sessionWrong : state.mistakes);
@@ -1195,14 +1238,13 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     el('prefVoiceEn').onchange = e => { state.prefs.voiceEn = e.target.value; writeStorage(); updateEngineStatus(); };
 
     el('testAudio').onclick = async () => {
-      const ui = getUi();
       chime.write();
       if (!isSilentBeatMode()) {
         const lang = document.documentElement.lang;
-        if (lang.startsWith('zh')) await speakText(ui.testPhraseZh, 'zh', 1);
-        else await speakText(ui.testPhraseEn, 'en', 1);
+        if (lang.startsWith('zh')) await speakText(t('testPhraseZh'), 'zh', 1);
+        else await speakText(t('testPhraseEn'), 'en', 1);
       } else {
-        showToast(ui.engineFallback);
+        showToast(t('engineFallback'));
       }
     };
 
@@ -1214,7 +1256,16 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       writeStorage();
       el('undoRow').hidden = false;
       refreshDynamicLabels();
-      showToast(getUi().clearedUndo);
+      showToast(t('clearedUndo'), {
+        onUndo: () => {
+          if (!state.undoMistakes) return;
+          state.mistakes = state.undoMistakes;
+          state.undoMistakes = null;
+          writeStorage();
+          el('undoRow').hidden = true;
+          refreshDynamicLabels();
+        }
+      });
     };
     el('undoClear').onclick = () => {
       if (!state.undoMistakes) return;
@@ -1238,6 +1289,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       state.ownRawText = SAMPLES.mix;
       state.activeRawText = SAMPLES.mix;
       state.prefs = defaultPrefs();
+      state.ownPrefs = null;
       state.mistakes = [];
       state.sharedActive = false;
       el('wordInput').value = SAMPLES.mix;
@@ -1288,12 +1340,16 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       if (!m) return;
       const decoded = decodeShareHash(m[1]);
       if (!decoded) return;
+      if (!state.sharedActive) {
+        state.ownPrefs = { ...state.prefs };
+      }
       state.sharedActive = true;
       state.activeRawText = formatWordList(decoded.items);
       el('wordInput').value = state.activeRawText;
       state.prefs.intervalSec = decoded.intervalSec;
       state.prefs.repeats = decoded.repeats;
       state.prefs.shuffle = decoded.shuffle;
+      syncPrefControls();
       el('sharedBanner').hidden = false;
       refreshDynamicLabels();
     }

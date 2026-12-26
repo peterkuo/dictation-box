@@ -38,6 +38,7 @@ const baseEn = {
   "setupHeading": "Word list",
   "setupHint": "One word per line. Add a sentence or clue after “｜” to avoid homophones.",
   "wordInputLabel": "Words and clues",
+  "samplesToggle": "Samples ▾",
   "presetZh": "Chinese sample",
   "presetEn": "English sample",
   "presetMix": "Bilingual sample",
@@ -74,6 +75,7 @@ const baseEn = {
   "prefVoiceZh": "Chinese voice",
   "prefVoiceEn": "English voice",
   "testAudio": "Test voice & chime",
+  "dangerTitle": "Mistake notebook",
   "clearMistakes": "Clear mistake list",
   "undoCleared": "Mistake list cleared.",
   "undo": "Undo",
@@ -82,7 +84,41 @@ const baseEn = {
   "howToBeat": "Each item is read slowly twice with a gentle chime and an adjustable writing countdown. Without a local voice engine, it switches to silent beat cues.",
   "howToKeys": "Shortcuts during dictation: Space pauses, R repeats, ← / → jumps between items, Esc closes Help.",
   "howToPrivacy": "Your lists and mistake notebook stay on this device. Shared lists are encoded only in the URL hash (#q=...) and never sent to any server.",
-  "howToScreen": "Keep the screen awake and turn off silent mode when using sound. Locking the screen or switching apps may pause speech playback."
+  "howToScreen": "Keep the screen awake and turn off silent mode when using sound. Locking the screen or switching apps may pause speech playback.",
+  "itemsCount": "{n} items",
+  "mistakeCount": "Mistakes ({n})",
+  "retrySessionMistakes": "Retry missed ({n})",
+  "practiceSavedMistakes": "Practice mistake list ({n})",
+  "graduateNotice": "{n} saved mistake(s) answered right.",
+  "graduateAction": "Remove from mistakes",
+  "graduatedUndo": "Removed {n} item(s) from mistake list.",
+  "sharedLoaded": "Loaded shared list ({n} items)",
+  "engineFallback": "No voice engine found on this device. Switched to silent beat cues.",
+  "engineManualBeat": "Silent beat mode is enabled in Help (?).",
+  "modeSpeech": "Voice + Timer",
+  "modeBeat": "Silent Beat",
+  "phaseRead": "Reading {k} / {total}",
+  "phaseClue": "Clue sentence",
+  "phaseWrite": "Write now",
+  "phasePaused": "Paused",
+  "subSpeech": "Listen carefully",
+  "subBeat": "Follow the beat",
+  "subWrite": "Write on paper",
+  "markWrong": "Mark wrong",
+  "markedWrong": "Missed",
+  "speakAria": "Read {w}",
+  "copied": "Share link copied.",
+  "sharedDone": "Share sheet opened.",
+  "copyFailed": "Copy the link below manually.",
+  "emptyWarn": "Add at least one word first.",
+  "savedMine": "Saved to your list.",
+  "testPhraseZh": "你好，這是聽寫測試。",
+  "testPhraseEn": "Hello, ready for dictation.",
+  "voiceAuto": "Auto",
+  "clearedUndo": "Mistake list cleared.",
+  "listClearedUndo": "Word list cleared.",
+  "listReplacedUndo": "Sample loaded.",
+  "restored": "Restored."
 };
 
 const dictZhTW = {
@@ -123,6 +159,7 @@ const dictZhTW = {
   "setupHeading": "聽寫題庫",
   "setupHint": "一行一題；可在詞語後加「｜例句或提示」避免破音字與同音字混淆。",
   "wordInputLabel": "題目與例句",
+  "samplesToggle": "套用範例 ▾",
   "presetZh": "國語圈詞範例",
   "presetEn": "英語單字範例",
   "presetMix": "國英混合範例",
@@ -159,6 +196,7 @@ const dictZhTW = {
   "prefVoiceZh": "中文語音",
   "prefVoiceEn": "英文語音",
   "testAudio": "試聽語音與提示音",
+  "dangerTitle": "錯字本管理",
   "clearMistakes": "清空錯字本",
   "undoCleared": "已清空錯字本。",
   "undo": "復原",
@@ -167,7 +205,41 @@ const dictZhTW = {
   "howToBeat": "每題預設慢速唸兩遍，配合清脆提示音與可調倒數秒數讓孩子紙筆手寫。裝置無語音引擎時，會自動改用無聲節拍提示模式。",
   "howToKeys": "桌機快捷鍵：空白鍵暫停／繼續、R 重唸、←／→ 切換題目、Esc 關閉說明。",
   "howToPrivacy": "題庫與錯字本只保存在本機。分享連結將題目編碼在網址片段（#q=...），不會上傳到任何伺服器或統計。",
-  "howToScreen": "使用語音時請關閉手機靜音模式；鎖屏或切換 App 可能會暫停朗讀。建議搭配系統「引導使用模式」或將螢幕放於桌面陪讀。"
+  "howToScreen": "使用語音時請關閉手機靜音模式；鎖屏或切換 App 可能會暫停朗讀。建議搭配系統「引導使用模式」或將螢幕放於桌面陪讀。",
+  "itemsCount": "共 {n} 題",
+  "mistakeCount": "錯字複考 ({n})",
+  "retrySessionMistakes": "重考本場錯字 ({n})",
+  "practiceSavedMistakes": "練習歷史錯字 ({n})",
+  "graduateNotice": "本次答對 {n} 題錯字本題目。",
+  "graduateAction": "移出錯字本",
+  "graduatedUndo": "已將 {n} 題移出錯字本。",
+  "sharedLoaded": "已載入分享的考題（共 {n} 題）",
+  "engineFallback": "目前裝置無可用語音引擎，已自動改用「無聲節拍提示模式」。",
+  "engineManualBeat": "已手動開啟無聲節拍模式（可在「？」關閉）。",
+  "modeSpeech": "語音朗讀",
+  "modeBeat": "無聲節拍",
+  "phaseRead": "第 {k} / {total} 遍",
+  "phaseClue": "例句提示",
+  "phaseWrite": "請書寫",
+  "phasePaused": "已暫停",
+  "subSpeech": "專心聽題",
+  "subBeat": "跟著節拍寫",
+  "subWrite": "拿起紙筆寫下來",
+  "markWrong": "圈錯字",
+  "markedWrong": "錯字",
+  "speakAria": "重唸 {w}",
+  "copied": "已複製考題連結，可貼給全班 LINE 群組。",
+  "sharedDone": "已開啟分享面板。",
+  "copyFailed": "無法自動複製，請手動複製下方連結。",
+  "emptyWarn": "請先輸入至少一題聽寫詞語。",
+  "savedMine": "已存為我的題庫。",
+  "testPhraseZh": "你好，準備開始聽寫囉。",
+  "testPhraseEn": "Hello, ready for dictation.",
+  "voiceAuto": "自動選擇",
+  "clearedUndo": "已清空錯字本。",
+  "listClearedUndo": "已清空題庫。",
+  "listReplacedUndo": "已套用範例題庫。",
+  "restored": "已復原。"
 };
 
 const dictZhCN = {
@@ -208,6 +280,7 @@ const dictZhCN = {
   "setupHeading": "听写题库",
   "setupHint": "一行一题；可在词语后加“｜例句或提示”避免多音字与同音字混淆。",
   "wordInputLabel": "题目与例句",
+  "samplesToggle": "套用示例 ▾",
   "presetZh": "中文示例",
   "presetEn": "英文示例",
   "presetMix": "中英混合示例",
@@ -244,6 +317,7 @@ const dictZhCN = {
   "prefVoiceZh": "中文语音",
   "prefVoiceEn": "英文语音",
   "testAudio": "试听语音与提示音",
+  "dangerTitle": "错字本管理",
   "clearMistakes": "清空错字本",
   "undoCleared": "已清空错字本。",
   "undo": "撤销",
@@ -252,7 +326,41 @@ const dictZhCN = {
   "howToBeat": "每题默认慢速读两遍，配提示音与可调倒计时方便纸笔书写。无语音引擎时自动切换无声节拍模式。",
   "howToKeys": "快捷键：空格暂停/继续，R 重读，←/→ 切换题目，Esc 关闭说明。",
   "howToPrivacy": "题库与错字本仅保存在本地。分享链接仅编码在网址片段（#q=...），不上传服务器。",
-  "howToScreen": "使用语音时请关闭静音模式；锁屏或切换应用可能暂停朗读。"
+  "howToScreen": "使用语音时请关闭静音模式；锁屏或切换应用可能暂停朗读。",
+  "itemsCount": "共 {n} 题",
+  "mistakeCount": "错字复考 ({n})",
+  "retrySessionMistakes": "重考本场错字 ({n})",
+  "practiceSavedMistakes": "练习历史错字 ({n})",
+  "graduateNotice": "本次答对 {n} 道错字本题目。",
+  "graduateAction": "移出错字本",
+  "graduatedUndo": "已将 {n} 题移出错字本。",
+  "sharedLoaded": "已载入分享的考题（共 {n} 题）",
+  "engineFallback": "当前设备无可用语音引擎，已自动切换为“无声节拍提示模式”。",
+  "engineManualBeat": "已手动开启无声节拍模式（可在“？”关闭）。",
+  "modeSpeech": "语音朗读",
+  "modeBeat": "无声节拍",
+  "phaseRead": "第 {k} / {total} 遍",
+  "phaseClue": "例句提示",
+  "phaseWrite": "请书写",
+  "phasePaused": "已暂停",
+  "subSpeech": "专心听题",
+  "subBeat": "跟着节拍写",
+  "subWrite": "拿起纸笔写下来",
+  "markWrong": "圈错字",
+  "markedWrong": "错字",
+  "speakAria": "重读 {w}",
+  "copied": "已复制考题链接。",
+  "sharedDone": "已打开分享面板。",
+  "copyFailed": "无法自动复制，请手动复制下方链接。",
+  "emptyWarn": "请先输入至少一题。",
+  "savedMine": "已存为我的题库。",
+  "testPhraseZh": "你好，准备开始听写。",
+  "testPhraseEn": "Hello, ready for dictation.",
+  "voiceAuto": "自动选择",
+  "clearedUndo": "已清空错字本。",
+  "listClearedUndo": "已清空题库。",
+  "listReplacedUndo": "已套用示例题库。",
+  "restored": "已恢复。"
 };
 
 const localizedCore = {
@@ -266,7 +374,8 @@ const localizedCore = {
     "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。", "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
     "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。", "moreApps": "TaiOne の他のアプリを見る ↗", "feedback": "不具合報告・ご提案・リクエスト",
     "clear": "クリア", "checkUpdate": "更新を確認してインストール", "checking": "確認中…", "latest": "最新のバージョンです。", "updated": "次回起動時に新しいバージョンが適用されます。", "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
-    "setupHeading": "問題リスト", "setupHint": "1行に1問。「｜」の後ろに例文やヒントを追加できます。", "presetZh": "中国語の例", "presetEn": "英語の例", "presetMix": "混合の例", "intervalLabel": "書く時間", "orderSeq": "順番通り", "orderShuffle": "シャッフル", "startExam": "テスト開始", "shareList": "リンクを共有", "finishEarly": "答え合わせへ", "prevWord": "前へ", "pause": "一時停止", "resume": "再開", "repeat": "もう一度", "nextWord": "次へ", "reviewHeading": "答え合わせ", "reviewHint": "間違えた項目をタップすると赤丸が付き、復習リストに入ります。", "restartExam": "もう一度テスト", "backSetup": "リスト編集"
+    "setupHeading": "問題リスト", "setupHint": "1行に1問。「｜」の後ろに例文やヒントを追加できます。", "samplesToggle": "例を使う ▾", "presetZh": "中国語の例", "presetEn": "英語の例", "presetMix": "混合の例", "intervalLabel": "書く時間", "orderSeq": "順番通り", "orderShuffle": "シャッフル", "startExam": "テスト開始", "shareList": "リンクを共有", "saveShared": "自分のリストに保存", "backToMine": "自分のリストへ", "finishEarly": "答え合わせへ", "clueLabel": "ヒント", "prevWord": "前へ", "pause": "一時停止", "resume": "再開", "repeat": "もう一度", "nextWord": "次へ", "reviewHeading": "答え合わせ", "reviewHint": "間違えた項目をタップすると赤丸が付き、復習リストに入ります。", "scoreTotal": "問題数", "scoreRight": "正解", "scoreWrong": "要復習", "scoreRate": "正答率", "allRight": "全問正解です！", "restartExam": "もう一度テスト", "backSetup": "リスト編集", "dangerTitle": "間違いリスト管理", "clearMistakes": "間違いリストを消去", "undo": "元に戻す",
+    "itemsCount": "{n} 問", "mistakeCount": "間違い ({n})", "retrySessionMistakes": "今回の間違いを再テスト ({n})", "practiceSavedMistakes": "間違いリストを練習 ({n})", "graduateNotice": "間違いリストの {n} 問に正解しました。", "graduateAction": "リストから外す", "graduatedUndo": "{n} 問を間違いリストから外しました。", "sharedLoaded": "共有リストを読み込みました（{n} 問）", "engineFallback": "音声エンジンが見つからないため、無音ビートモードに切り替えました。", "engineManualBeat": "設定で無音ビートモードが有効です（？）。", "modeSpeech": "音声＋タイマー", "modeBeat": "無音ビート", "phaseRead": "読み上げ {k} / {total}", "phaseClue": "例文ヒント", "phaseWrite": "書いてください", "phasePaused": "一時停止中", "subSpeech": "よく聞いてください", "subBeat": "リズムに合わせて書く", "subWrite": "紙に書いてください", "markWrong": "間違い", "markedWrong": "要復習", "speakAria": "{w} を読み上げる", "copied": "共有リンクをコピーしました。", "sharedDone": "共有メニューを開きました。", "copyFailed": "下のリンクを手動でコピーしてください。", "emptyWarn": "問題を1つ以上入力してください。", "savedMine": "自分のリストに保存しました。", "voiceAuto": "自動", "clearedUndo": "間違いリストを消去しました。", "listClearedUndo": "リストをクリアしました。", "listReplacedUndo": "例を読み込みました。", "restored": "元に戻しました。"
   },
   "ko": {
     "name": "한국어", "appTitle": "받아쓰기 시험기",
@@ -275,10 +384,11 @@ const localizedCore = {
     "language": "언어", "auto": "자동", "help": "도움말", "close": "닫기",
     "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.", "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
     "download": "오프라인 HTML 다운로드", "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.", "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
-    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요。", "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.", "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
     "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.", "moreApps": "TaiOne의 다른 앱 보기 ↗", "feedback": "문제 신고 / 제안 / 새 앱 요청",
     "clear": "지우기", "checkUpdate": "업데이트 확인 및 설치", "checking": "확인 중…", "latest": "최신 버전입니다.", "updated": "새 버전은 다음에 열 때 적용됩니다.", "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
-    "setupHeading": "단어 목록", "setupHint": "한 줄에 한 문제. “｜” 뒤에 예문이나 힌트를 넣을 수 있습니다.", "startExam": "받아쓰기 시작", "shareList": "링크 공유", "finishEarly": "채점하기", "reviewHeading": "정답 확인"
+    "setupHeading": "단어 목록", "setupHint": "한 줄에 한 문제. “｜” 뒤에 예문이나 힌트를 넣을 수 있습니다.", "samplesToggle": "예시 ▾", "intervalLabel": "쓰기 시간", "orderSeq": "순서대로", "orderShuffle": "무작위", "startExam": "받아쓰기 시작", "shareList": "링크 공유", "saveShared": "내 목록에 저장", "backToMine": "내 목록으로", "finishEarly": "채점하기", "clueLabel": "힌트", "prevWord": "이전", "pause": "일시정지", "resume": "계속", "repeat": "다시 듣기", "nextWord": "다음", "reviewHeading": "정답 확인", "scoreTotal": "전체", "scoreRight": "정답", "scoreWrong": "오답", "scoreRate": "점수", "allRight": "모두 맞았습니다!", "restartExam": "다시 시험", "backSetup": "목록 편집", "dangerTitle": "오답 노트", "clearMistakes": "오답 노트 비우기", "undo": "실행 취소",
+    "itemsCount": "{n}문제", "mistakeCount": "오답 ({n})", "retrySessionMistakes": "틀린 문제 다시 풀기 ({n})", "practiceSavedMistakes": "저장된 오답 연습 ({n})", "graduateNotice": "오답 노트 문제 {n}개를 맞혔습니다.", "graduateAction": "오답에서 제외", "graduatedUndo": "{n}문제를 오답 노트에서 제외했습니다.", "sharedLoaded": "공유 목록을 불러왔습니다 ({n}문제)", "engineFallback": "음성 엔진이 없어 무음 박자 모드로 전환했습니다.", "engineManualBeat": "도움말(?)에서 무음 박자 모드가 켜져 있습니다.", "modeSpeech": "음성 + 타이머", "modeBeat": "무음 박자", "phaseRead": "읽기 {k} / {total}", "phaseClue": "예문 힌트", "phaseWrite": "받아쓰기", "phasePaused": "일시정지됨", "subSpeech": "잘 들어보세요", "subBeat": "박자에 맞춰 쓰세요", "subWrite": "종이에 적어보세요", "markWrong": "오답 표시", "markedWrong": "오답", "speakAria": "{w} 다시 읽기", "copied": "공유 링크를 복사했습니다.", "sharedDone": "공유 창을 열었습니다.", "copyFailed": "아래 링크를 직접 복사하세요.", "emptyWarn": "단어를 하나 이상 입력하세요.", "savedMine": "내 목록에 저장했습니다.", "voiceAuto": "자동", "clearedUndo": "오답 노트를 비웠습니다.", "listClearedUndo": "목록을 비웠습니다.", "listReplacedUndo": "예시를 불러왔습니다.", "restored": "복원했습니다."
   },
   "es": {
     "name": "Español", "appTitle": "Dictado escolar",
@@ -290,7 +400,8 @@ const localizedCore = {
     "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.", "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
     "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.", "moreApps": "Ver más apps de TaiOne ↗", "feedback": "Reportar problema / sugerencia / idea",
     "clear": "Borrar", "checkUpdate": "Buscar e instalar actualizaciones", "checking": "Buscando…", "latest": "Ya tienes la última versión.", "updated": "La actualización se aplicará la próxima vez que abras la aplicación.", "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
-    "setupHeading": "Lista de dictado", "startExam": "Iniciar dictado", "shareList": "Compartir enlace", "finishEarly": "Corregir", "reviewHeading": "Corrección"
+    "setupHeading": "Lista de dictado", "samplesToggle": "Ejemplos ▾", "intervalLabel": "Tiempo", "orderSeq": "En orden", "orderShuffle": "Aleatorio", "startExam": "Iniciar dictado", "shareList": "Compartir enlace", "finishEarly": "Corregir", "prevWord": "Ant.", "pause": "Pausar", "resume": "Reanudar", "repeat": "Repetir", "nextWord": "Sig.", "reviewHeading": "Corrección", "restartExam": "Repetir dictado", "backSetup": "Editar lista", "dangerTitle": "Cuaderno de errores", "clearMistakes": "Vaciar errores", "undo": "Deshacer",
+    "itemsCount": "{n} palabras", "mistakeCount": "Errores ({n})", "retrySessionMistakes": "Repasar fallos ({n})", "practiceSavedMistakes": "Practicar errores ({n})", "graduateNotice": "{n} error(es) guardado(s) acertado(s).", "graduateAction": "Quitar de errores", "graduatedUndo": "{n} elemento(s) quitado(s) de errores.", "sharedLoaded": "Lista compartida ({n})", "engineFallback": "Sin motor de voz. Se cambió al modo de pulso silencioso.", "engineManualBeat": "Modo de pulso silencioso activo en Ayuda (?).", "modeSpeech": "Voz + temporizador", "modeBeat": "Pulso silencioso", "phaseRead": "Lectura {k} / {total}", "phaseClue": "Frase de pista", "phaseWrite": "Escribe ahora", "phasePaused": "En pausa", "subSpeech": "Escucha con atención", "subBeat": "Sigue el ritmo", "subWrite": "Escribe en papel", "markWrong": "Marcar error", "markedWrong": "Error", "speakAria": "Leer {w}", "copied": "Enlace copiado.", "sharedDone": "Panel de compartir abierto.", "copyFailed": "Copia el enlace manualmente.", "emptyWarn": "Añade al menos una palabra.", "savedMine": "Guardado en tu lista.", "voiceAuto": "Automático", "clearedUndo": "Lista de errores vaciada.", "listClearedUndo": "Lista borrada.", "listReplacedUndo": "Ejemplo cargado.", "restored": "Restaurado."
   },
   "pt": {
     "name": "Português", "appTitle": "Ditado escolar",
@@ -302,7 +413,8 @@ const localizedCore = {
     "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.", "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
     "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.", "moreApps": "Ver mais apps de TaiOne ↗", "feedback": "Relatar problema / sugestão / ideia",
     "clear": "Limpar", "checkUpdate": "Verificar e instalar atualizações", "checking": "Verificando…", "latest": "Você já tem a versão mais recente.", "updated": "A nova versão será aplicada na próxima vez que abrir o app.", "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
-    "setupHeading": "Lista de ditado", "startExam": "Iniciar ditado", "shareList": "Compartilhar link", "finishEarly": "Corrigir", "reviewHeading": "Correção"
+    "setupHeading": "Lista de ditado", "samplesToggle": "Exemplos ▾", "intervalLabel": "Tempo", "orderSeq": "Em ordem", "orderShuffle": "Aleatório", "startExam": "Iniciar ditado", "shareList": "Compartilhar link", "finishEarly": "Corrigir", "prevWord": "Ant.", "pause": "Pausar", "resume": "Retomar", "repeat": "Repetir", "nextWord": "Próx.", "reviewHeading": "Correção", "restartExam": "Repetir ditado", "backSetup": "Editar lista", "dangerTitle": "Caderno de erros", "clearMistakes": "Limpar erros", "undo": "Desfazer",
+    "itemsCount": "{n} itens", "mistakeCount": "Erros ({n})", "retrySessionMistakes": "Refazer erros ({n})", "practiceSavedMistakes": "Praticar erros ({n})", "graduateNotice": "{n} erro(s) salvo(s) acertado(s).", "graduateAction": "Remover dos erros", "graduatedUndo": "{n} item(ns) removido(s) dos erros.", "sharedLoaded": "Lista compartilhada ({n})", "engineFallback": "Sem voz disponível. Alternado para pulso silencioso.", "engineManualBeat": "Modo de pulso silencioso ativo em Ajuda (?).", "modeSpeech": "Voz + tempo", "modeBeat": "Pulso silencioso", "phaseRead": "Leitura {k} / {total}", "phaseClue": "Frase de dica", "phaseWrite": "Escreva agora", "phasePaused": "Pausado", "subSpeech": "Ouça com atenção", "subBeat": "Siga o ritmo", "subWrite": "Escreva no papel", "markWrong": "Marcar erro", "markedWrong": "Erro", "speakAria": "Ler {w}", "copied": "Link copiado.", "sharedDone": "Compartilhamento aberto.", "copyFailed": "Copie o link abaixo manualmente.", "emptyWarn": "Adicione pelo menos uma palavra.", "savedMine": "Salvo na sua lista.", "voiceAuto": "Automático", "clearedUndo": "Lista de erros limpa.", "listClearedUndo": "Lista limpa.", "listReplacedUndo": "Exemplo carregado.", "restored": "Restaurado."
   },
   "fr": {
     "name": "Français", "appTitle": "Boîte à dictée",
@@ -314,7 +426,8 @@ const localizedCore = {
     "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.", "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
     "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.", "moreApps": "Autres applis de TaiOne ↗", "feedback": "Signaler un bug / suggestion / idée",
     "clear": "Effacer", "checkUpdate": "Rechercher et installer les mises à jour", "checking": "Vérification…", "latest": "La version est à jour.", "updated": "La mise à jour s’appliquera à la prochaine ouverture.", "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
-    "setupHeading": "Liste de dictée", "startExam": "Démarrer la dictée", "shareList": "Partager le lien", "finishEarly": "Corriger", "reviewHeading": "Correction"
+    "setupHeading": "Liste de dictée", "samplesToggle": "Exemples ▾", "intervalLabel": "Temps", "orderSeq": "Dans l’ordre", "orderShuffle": "Aléatoire", "startExam": "Démarrer la dictée", "shareList": "Partager le lien", "finishEarly": "Corriger", "prevWord": "Préc.", "pause": "Pause", "resume": "Reprendre", "repeat": "Répéter", "nextWord": "Suiv.", "reviewHeading": "Correction", "restartExam": "Recommencer", "backSetup": "Modifier", "dangerTitle": "Carnet d’erreurs", "clearMistakes": "Vider les erreurs", "undo": "Annuler",
+    "itemsCount": "{n} mots", "mistakeCount": "Erreurs ({n})", "retrySessionMistakes": "Revoir les erreurs ({n})", "practiceSavedMistakes": "Réviser le carnet ({n})", "graduateNotice": "{n} mot(s) du carnet réussi(s).", "graduateAction": "Retirer du carnet", "graduatedUndo": "{n} mot(s) retiré(s) du carnet.", "sharedLoaded": "Liste partagée ({n})", "engineFallback": "Aucune voix disponible. Passage en rythme silencieux.", "engineManualBeat": "Mode rythme silencieux activé dans Aide (?).", "modeSpeech": "Voix + chrono", "modeBeat": "Rythme silencieux", "phaseRead": "Lecture {k} / {total}", "phaseClue": "Phrase indice", "phaseWrite": "Écrivez", "phasePaused": "En pause", "subSpeech": "Écoutez bien", "subBeat": "Suivez le rythme", "subWrite": "Écrivez sur papier", "markWrong": "Faute", "markedWrong": "Manqué", "speakAria": "Lire {w}", "copied": "Lien copié.", "sharedDone": "Partage ouvert.", "copyFailed": "Copiez le lien manuellement.", "emptyWarn": "Ajoutez au moins un mot.", "savedMine": "Enregistré dans votre liste.", "voiceAuto": "Automatique", "clearedUndo": "Carnet d’erreurs vidé.", "listClearedUndo": "Liste effacée.", "listReplacedUndo": "Exemple chargé.", "restored": "Restauré."
   },
   "de": {
     "name": "Deutsch", "appTitle": "Diktat-Trainer",
@@ -326,7 +439,8 @@ const localizedCore = {
     "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.", "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
     "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.", "moreApps": "Weitere Apps von TaiOne ↗", "feedback": "Problem melden / Vorschlag / Wunsch",
     "clear": "Löschen", "checkUpdate": "Updates suchen und installieren", "checking": "Suche läuft…", "latest": "Die Version ist aktuell.", "updated": "Das Update wird beim nächsten Öffnen wirksam.", "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
-    "setupHeading": "Diktatliste", "startExam": "Diktat starten", "shareList": "Link teilen", "finishEarly": "Antworten prüfen", "reviewHeading": "Auswertung"
+    "setupHeading": "Diktatliste", "samplesToggle": "Beispiele ▾", "intervalLabel": "Schreibzeit", "orderSeq": "Der Reihe nach", "orderShuffle": "Zufällig", "startExam": "Diktat starten", "shareList": "Link teilen", "finishEarly": "Antworten prüfen", "prevWord": "Zurück", "pause": "Pause", "resume": "Weiter", "repeat": "Wiederholen", "nextWord": "Weiter", "reviewHeading": "Auswertung", "restartExam": "Nochmal", "backSetup": "Liste ändern", "dangerTitle": "Fehlerliste", "clearMistakes": "Fehlerliste leeren", "undo": "Rückgängig",
+    "itemsCount": "{n} Wörter", "mistakeCount": "Fehler ({n})", "retrySessionMistakes": "Fehler wiederholen ({n})", "practiceSavedMistakes": "Fehlerliste üben ({n})", "graduateNotice": "{n} gespeicherte Fehler richtig geschrieben.", "graduateAction": "Aus Fehlerliste entfernen", "graduatedUndo": "{n} Einträge aus der Fehlerliste entfernt.", "sharedLoaded": "Geteilte Liste ({n})", "engineFallback": "Keine Sprachausgabe gefunden. Stiller Taktmodus aktiv.", "engineManualBeat": "Stiller Taktmodus in Hilfe (?) aktiviert.", "modeSpeech": "Sprache + Timer", "modeBeat": "Stiller Takt", "phaseRead": "Vorlesen {k} / {total}", "phaseClue": "Beispielsatz", "phaseWrite": "Jetzt schreiben", "phasePaused": "Pausiert", "subSpeech": "Gut zuhören", "subBeat": "Dem Takt folgen", "subWrite": "Auf Papier schreiben", "markWrong": "Falsch", "markedWrong": "Fehler", "speakAria": "{w} vorlesen", "copied": "Link kopiert.", "sharedDone": "Teilen geöffnet.", "copyFailed": "Link unten manuell kopieren.", "emptyWarn": "Mindestens ein Wort eingeben.", "savedMine": "In eigener Liste gespeichert.", "voiceAuto": "Automatisch", "clearedUndo": "Fehlerliste geleert.", "listClearedUndo": "Liste gelöscht.", "listReplacedUndo": "Beispiel geladen.", "restored": "Wiederhergestellt."
   },
   "it": {
     "name": "Italiano", "appTitle": "Dettato scolastico",
@@ -338,7 +452,8 @@ const localizedCore = {
     "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.", "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
     "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.", "moreApps": "Altre app di TaiOne ↗", "feedback": "Segnala problema / suggerimento / idea",
     "clear": "Azzera", "checkUpdate": "Cerca e installa aggiornamenti", "checking": "Verifica in corso…", "latest": "Hai già la versione più recente.", "updated": "L’aggiornamento sarà applicato alla prossima apertura.", "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
-    "setupHeading": "Elenco parole", "startExam": "Avvia dettato", "shareList": "Condividi link", "finishEarly": "Correggi", "reviewHeading": "Correzione"
+    "setupHeading": "Elenco parole", "samplesToggle": "Esempi ▾", "intervalLabel": "Tempo", "orderSeq": "In ordine", "orderShuffle": "Casuale", "startExam": "Avvia dettato", "shareList": "Condividi link", "finishEarly": "Correggi", "prevWord": "Prec.", "pause": "Pausa", "resume": "Riprendi", "repeat": "Ripeti", "nextWord": "Succ.", "reviewHeading": "Correzione", "restartExam": "Ripeti dettato", "backSetup": "Modifica elenco", "dangerTitle": "Errori salvati", "clearMistakes": "Svuota errori", "undo": "Annulla",
+    "itemsCount": "{n} parole", "mistakeCount": "Errori ({n})", "retrySessionMistakes": "Ripeti errori ({n})", "practiceSavedMistakes": "Esercita errori ({n})", "graduateNotice": "{n} errore/i salvato/i corretto/i.", "graduateAction": "Rimuovi dagli errori", "graduatedUndo": "{n} elemento/i rimosso/i dagli errori.", "sharedLoaded": "Elenco condiviso ({n})", "engineFallback": "Nessuna voce disponibile. Passaggio al ritmo silenzioso.", "engineManualBeat": "Ritmo silenzioso attivo nella Guida (?).", "modeSpeech": "Voce + timer", "modeBeat": "Ritmo silenzioso", "phaseRead": "Lettura {k} / {total}", "phaseClue": "Frase di aiuto", "phaseWrite": "Scrivi ora", "phasePaused": "In pausa", "subSpeech": "Ascolta bene", "subBeat": "Segui il ritmo", "subWrite": "Scrivi su carta", "markWrong": "Segna errore", "markedWrong": "Errore", "speakAria": "Leggi {w}", "copied": "Link copiato.", "sharedDone": "Condivisione aperta.", "copyFailed": "Copia il link qui sotto.", "emptyWarn": "Aggiungi almeno una parola.", "savedMine": "Salvato nel tuo elenco.", "voiceAuto": "Automatica", "clearedUndo": "Errori svuotati.", "listClearedUndo": "Elenco azzerato.", "listReplacedUndo": "Esempio caricato.", "restored": "Ripristinato."
   },
   "ru": {
     "name": "Русский", "appTitle": "Диктант онлайн",
@@ -350,7 +465,8 @@ const localizedCore = {
     "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.", "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
     "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.", "moreApps": "Другие приложения TaiOne ↗", "feedback": "Сообщить о проблеме / идея / пожелание",
     "clear": "Сброс", "checkUpdate": "Проверить и установить обновления", "checking": "Проверка…", "latest": "У вас последняя версия.", "updated": "Новая версия будет доступна при следующем запуске.", "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
-    "setupHeading": "Список слов", "startExam": "Начать диктант", "shareList": "Поделиться ссылкой", "finishEarly": "Проверить", "reviewHeading": "Проверка"
+    "setupHeading": "Список слов", "samplesToggle": "Примеры ▾", "intervalLabel": "Пауза", "orderSeq": "По порядку", "orderShuffle": "Случайно", "startExam": "Начать диктант", "shareList": "Поделиться ссылкой", "finishEarly": "Проверить", "prevWord": "Назад", "pause": "Пауза", "resume": "Продолжить", "repeat": "Повтор", "nextWord": "Далее", "reviewHeading": "Проверка", "restartExam": "Ещё раз", "backSetup": "К списку", "dangerTitle": "Работа над ошибками", "clearMistakes": "Очистить ошибки", "undo": "Отменить",
+    "itemsCount": "{n} слов", "mistakeCount": "Ошибки ({n})", "retrySessionMistakes": "Повторить ошибки ({n})", "practiceSavedMistakes": "Тренировать ошибки ({n})", "graduateNotice": "Верно написано {n} слов(а) из списка ошибок.", "graduateAction": "Убрать из ошибок", "graduatedUndo": "Убрано {n} из списка ошибок.", "sharedLoaded": "Общий список ({n})", "engineFallback": "Голос недоступен. Включён беззвучный ритм.", "engineManualBeat": "Беззвучный ритм включён в Справке (?).", "modeSpeech": "Голос + таймер", "modeBeat": "Тихий ритм", "phaseRead": "Чтение {k} / {total}", "phaseClue": "Подсказка", "phaseWrite": "Пишите", "phasePaused": "Пауза", "subSpeech": "Слушайте внимательно", "subBeat": "Следите за ритмом", "subWrite": "Пишите на бумаге", "markWrong": "Ошибка", "markedWrong": "Ошибка", "speakAria": "Прочитать {w}", "copied": "Ссылка скопирована.", "sharedDone": "Меню отправки открыто.", "copyFailed": "Скопируйте ссылку ниже вручную.", "emptyWarn": "Добавьте хотя бы одно слово.", "savedMine": "Сохранено в ваш список.", "voiceAuto": "Авто", "clearedUndo": "Список ошибок очищен.", "listClearedUndo": "Список очищен.", "listReplacedUndo": "Пример загружен.", "restored": "Восстановлено."
   },
   "tr": {
     "name": "Türkçe", "appTitle": "Dikte Çalışması",
@@ -362,7 +478,8 @@ const localizedCore = {
     "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.", "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
     "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.", "moreApps": "Diğer TaiOne uygulamaları ↗", "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
     "clear": "Sıfırla", "checkUpdate": "Güncellemeleri denetle ve yükle", "checking": "Kontrol ediliyor…", "latest": "Sürüm güncel.", "updated": "Güncelleme bir sonraki açılışta uygulanacak.", "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
-    "setupHeading": "Kelime listesi", "startExam": "Dikteyi başlat", "shareList": "Bağlantıyı paylaş", "finishEarly": "Kontrol et", "reviewHeading": "Cevap kontrolü"
+    "setupHeading": "Kelime listesi", "samplesToggle": "Örnekler ▾", "intervalLabel": "Yazma süresi", "orderSeq": "Sıralı", "orderShuffle": "Karışık", "startExam": "Dikteyi başlat", "shareList": "Bağlantıyı paylaş", "finishEarly": "Kontrol et", "prevWord": "Önceki", "pause": "Duraklat", "resume": "Devam", "repeat": "Tekrar", "nextWord": "Sonraki", "reviewHeading": "Cevap kontrolü", "restartExam": "Tekrar dene", "backSetup": "Listeyi düzenle", "dangerTitle": "Hata defteri", "clearMistakes": "Hataları temizle", "undo": "Geri al",
+    "itemsCount": "{n} kelime", "mistakeCount": "Hatalar ({n})", "retrySessionMistakes": "Yanlışları tekrar et ({n})", "practiceSavedMistakes": "Hata defterini çalış ({n})", "graduateNotice": "Kayıtlı {n} hata doğru yazıldı.", "graduateAction": "Hatalardan çıkar", "graduatedUndo": "{n} öğe hata defterinden çıkarıldı.", "sharedLoaded": "Paylaşılan liste ({n})", "engineFallback": "Ses motoru yok. Sessiz ritim moduna geçildi.", "engineManualBeat": "Sessiz ritim modu Yardım (?) içinde açık.", "modeSpeech": "Ses + Sayaç", "modeBeat": "Sessiz Ritim", "phaseRead": "Okuma {k} / {total}", "phaseClue": "İpucu cümlesi", "phaseWrite": "Şimdi yazın", "phasePaused": "Duraklatıldı", "subSpeech": "Dikkatle dinleyin", "subBeat": "Ritmi takip edin", "subWrite": "Kağıda yazın", "markWrong": "Yanlış", "markedWrong": "Hata", "speakAria": "{w} oku", "copied": "Bağlantı kopyalandı.", "sharedDone": "Paylaşım açıldı.", "copyFailed": "Aşağıdaki bağlantıyı elle kopyalayın.", "emptyWarn": "En az bir kelime ekleyin.", "savedMine": "Listenize kaydedildi.", "voiceAuto": "Otomatik", "clearedUndo": "Hata defteri temizlendi.", "listClearedUndo": "Liste temizlendi.", "listReplacedUndo": "Örnek yüklendi.", "restored": "Geri yüklendi."
   },
   "ar": {
     "name": "العربية", "appTitle": "اختبار الإملاء",
@@ -374,7 +491,8 @@ const localizedCore = {
     "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.", "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
     "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.", "moreApps": "المزيد من تطبيقات TaiOne ↗", "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
     "clear": "مسح", "checkUpdate": "التحقق من التحديثات وتثبيتها", "checking": "جارٍ التحقّق…", "latest": "لديك أحدث إصدار.", "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.", "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
-    "setupHeading": "قائمة الكلمات", "startExam": "ابدأ الإملاء", "shareList": "مشاركة الرابط", "finishEarly": "تصحيح الإجابات", "reviewHeading": "مراجعة الإجابات"
+    "setupHeading": "قائمة الكلمات", "samplesToggle": "أمثلة ▾", "intervalLabel": "وقت الكتابة", "orderSeq": "بالترتيب", "orderShuffle": "عشوائي", "startExam": "ابدأ الإملاء", "shareList": "مشاركة الرابط", "finishEarly": "تصحيح الإجابات", "prevWord": "السابق", "pause": "إيقاف", "resume": "متابعة", "repeat": "إعادة", "nextWord": "التالي", "reviewHeading": "مراجعة الإجابات", "restartExam": "إعادة الإملاء", "backSetup": "تعديل القائمة", "dangerTitle": "دفتر الأخطاء", "clearMistakes": "مسح الأخطاء", "undo": "تراجع",
+    "itemsCount": "{n} كلمة", "mistakeCount": "الأخطاء ({n})", "retrySessionMistakes": "إعادة الأخطاء ({n})", "practiceSavedMistakes": "تدريب الأخطاء ({n})", "graduateNotice": "تمت الإجابة على {n} من دفتر الأخطاء بشكل صحيح.", "graduateAction": "إزالة من الأخطاء", "graduatedUndo": "تمت إزالة {n} من دفتر الأخطاء.", "sharedLoaded": "تم تحميل قائمة مشتركة ({n})", "engineFallback": "لا يوجد محرك صوت. تم التحويل إلى الإيقاع الصامت.", "engineManualBeat": "وضع الإيقاع الصامت مفعل في المساعدة (?).", "modeSpeech": "صوت + مؤقت", "modeBeat": "إيقاع صامت", "phaseRead": "قراءة {k} / {total}", "phaseClue": "جملة توضيحية", "phaseWrite": "اكتب الآن", "phasePaused": "متوقف مؤقتًا", "subSpeech": "استمع جيدًا", "subBeat": "اتبع الإيقاع", "subWrite": "اكتب على الورق", "markWrong": "خطأ", "markedWrong": "أخطأت", "speakAria": "اقرأ {w}", "copied": "تم نسخ الرابط.", "sharedDone": "تم فتح المشاركة.", "copyFailed": "انسخ الرابط يدويًا أدناه.", "emptyWarn": "أضف كلمة واحدة على الأقل.", "savedMine": "تم الحفظ في قائمتك.", "voiceAuto": "تلقائي", "clearedUndo": "تم مسح دفتر الأخطاء.", "listClearedUndo": "تم مسح القائمة.", "listReplacedUndo": "تم تحميل المثال.", "restored": "تمت الاستعادة."
   },
   "hi": {
     "name": "हिन्दी", "appTitle": "श्रुतलेख परीक्षक",
@@ -386,7 +504,8 @@ const localizedCore = {
     "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।", "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
     "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।", "moreApps": "TaiOne के अन्य ऐप देखें ↗", "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
     "clear": "रीसेट", "checkUpdate": "अपडेट देखें और इंस्टॉल करें", "checking": "जाँच जारी है…", "latest": "आपके पास नवीनतम संस्करण है।", "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।", "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
-    "setupHeading": "शब्द सूची", "startExam": "श्रुतलेख शुरू करें", "shareList": "लिंक साझा करें", "finishEarly": "उत्तर जाँचें", "reviewHeading": "उत्तर जाँच"
+    "setupHeading": "शब्द सूची", "samplesToggle": "उदाहरण ▾", "intervalLabel": "लिखने का समय", "orderSeq": "क्रम से", "orderShuffle": "यादृच्छिक", "startExam": "श्रुतलेख शुरू करें", "shareList": "लिंक साझा करें", "finishEarly": "उत्तर जाँचें", "prevWord": "पिछला", "pause": "रोकें", "resume": "जारी रखें", "repeat": "दोहराएँ", "nextWord": "अगला", "reviewHeading": "उत्तर जाँच", "restartExam": "फिर से बोलें", "backSetup": "सूची बदलें", "dangerTitle": "गलती सूची", "clearMistakes": "गलती सूची साफ़ करें", "undo": "वापस लें",
+    "itemsCount": "{n} शब्द", "mistakeCount": "गलतियाँ ({n})", "retrySessionMistakes": "गलतियाँ दोहराएँ ({n})", "practiceSavedMistakes": "पुरानी गलतियाँ अभ्यास ({n})", "graduateNotice": "सहेजी गई {n} गलतियाँ सही हुईं।", "graduateAction": "गलती सूची से हटाएँ", "graduatedUndo": "{n} शब्द गलती सूची से हटाए गए।", "sharedLoaded": "साझा सूची लोड हुई ({n})", "engineFallback": "वॉइस इंजन नहीं मिला। मूक बीट मोड चालू है।", "engineManualBeat": "सहायता (?) में मूक बीट मोड चालू है।", "modeSpeech": "आवाज़ + टाइमर", "modeBeat": "मूक बीट", "phaseRead": "पढ़ना {k} / {total}", "phaseClue": "संकेत वाक्य", "phaseWrite": "अभी लिखें", "phasePaused": "रुका हुआ", "subSpeech": "ध्यान से सुनें", "subBeat": "ताल के साथ लिखें", "subWrite": "कागज़ पर लिखें", "markWrong": "गलत", "markedWrong": "गलत", "speakAria": "{w} बोलें", "copied": "लिंक कॉपी किया गया।", "sharedDone": "शेयर खुला।", "copyFailed": "नीचे का लिंक मैन्युअल कॉपी करें।", "emptyWarn": "कम से कम एक शब्द जोड़ें।", "savedMine": "आपकी सूची में सहेजा गया।", "voiceAuto": "स्वचालित", "clearedUndo": "गलती सूची साफ़ की गई।", "listClearedUndo": "सूची साफ़ की गई।", "listReplacedUndo": "उदाहरण लोड किया गया।", "restored": "पुनर्स्थापित किया गया।"
   },
   "bn": {
     "name": "বাংলা", "appTitle": "শ্রুতলিপি পরীক্ষক",
@@ -398,7 +517,8 @@ const localizedCore = {
     "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।", "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
     "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।", "moreApps": "TaiOne-এর আরও অ্যাপ দেখুন ↗", "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
     "clear": "মুছুন", "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন", "checking": "যাচাই চলছে…", "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।", "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।", "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
-    "setupHeading": "শব্দ তালিকা", "startExam": "শ্রুতলিপি শুরু", "shareList": "লিঙ্ক শেয়ার", "finishEarly": "উত্তর দেখুন", "reviewHeading": "উত্তর যাচাই"
+    "setupHeading": "শব্দ তালিকা", "samplesToggle": "নমুনা ▾", "intervalLabel": "লেখার সময়", "orderSeq": "ক্রমানুসারে", "orderShuffle": "এলোমেলো", "startExam": "শ্রুতলিপি শুরু", "shareList": "লিঙ্ক শেয়ার", "finishEarly": "উত্তর দেখুন", "prevWord": "আগের", "pause": "বিরতি", "resume": "চালু", "repeat": "আবার", "nextWord": "পরের", "reviewHeading": "উত্তর যাচাই", "restartExam": "আবার শুরু", "backSetup": "তালিকা সম্পাদনা", "dangerTitle": "ভুলের খাতা", "clearMistakes": "ভুলের তালিকা মুছুন", "undo": "আগের অবস্থায়",
+    "itemsCount": "{n}টি শব্দ", "mistakeCount": "ভুল ({n})", "retrySessionMistakes": "ভুলগুলো আবার দিন ({n})", "practiceSavedMistakes": "সংরক্ষিত ভুল অনুশীলন ({n})", "graduateNotice": "সংরক্ষিত {n}টি ভুল সঠিক হয়েছে।", "graduateAction": "ভুলের তালিকা থেকে সরান", "graduatedUndo": "{n}টি শব্দ ভুলের তালিকা থেকে সরানো হয়েছে।", "sharedLoaded": "শেয়ার করা তালিকা ({n})", "engineFallback": "ভয়েস ইঞ্জিন নেই। নীরব বিট মোড চালু।", "engineManualBeat": "সহায়তা (?)-এ নীরব বিট মোড চালু আছে।", "modeSpeech": "ভয়েস + টাইমার", "modeBeat": "নীরব বিট", "phaseRead": "পড়া {k} / {total}", "phaseClue": "ইঙ্গিত বাক্য", "phaseWrite": "এখন লিখুন", "phasePaused": "বিরতিতে", "subSpeech": "মন দিয়ে শুনুন", "subBeat": "তালে তালে লিখুন", "subWrite": "কাগজে লিখুন", "markWrong": "ভুল", "markedWrong": "ভুল", "speakAria": "{w} পড়ুন", "copied": "লিঙ্ক কপি হয়েছে।", "sharedDone": "শেয়ার খোলা হয়েছে।", "copyFailed": "নিচের লিঙ্কটি কপি করুন।", "emptyWarn": "অন্তত একটি শব্দ যোগ করুন।", "savedMine": "আপনার তালিকায় সংরক্ষিত।", "voiceAuto": "স্বয়ংক্রিয়", "clearedUndo": "ভুলের তালিকা মুছে ফেলা হয়েছে।", "listClearedUndo": "তালিকা মুছে ফেলা হয়েছে।", "listReplacedUndo": "নমুনা লোড হয়েছে।", "restored": "পুনরুদ্ধার হয়েছে।"
   },
   "id": {
     "name": "Bahasa Indonesia", "appTitle": "Latihan Dikte",
@@ -410,7 +530,8 @@ const localizedCore = {
     "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.", "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
     "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.", "moreApps": "Lihat aplikasi TaiOne lainnya ↗", "feedback": "Laporkan masalah / saran / ide aplikasi",
     "clear": "Hapus", "checkUpdate": "Periksa dan instal pembaruan", "checking": "Memeriksa…", "latest": "Versi sudah terbaru.", "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.", "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
-    "setupHeading": "Daftar kata", "startExam": "Mulai dikte", "shareList": "Bagikan tautan", "finishEarly": "Periksa jawaban", "reviewHeading": "Koreksi jawaban"
+    "setupHeading": "Daftar kata", "samplesToggle": "Contoh ▾", "intervalLabel": "Waktu tulis", "orderSeq": "Berurutan", "orderShuffle": "Acak", "startExam": "Mulai dikte", "shareList": "Bagikan tautan", "finishEarly": "Periksa jawaban", "prevWord": "Sblm", "pause": "Jeda", "resume": "Lanjut", "repeat": "Ulang", "nextWord": "Brikut", "reviewHeading": "Koreksi jawaban", "restartExam": "Ulangi dikte", "backSetup": "Edit daftar", "dangerTitle": "Catatan kesalahan", "clearMistakes": "Hapus daftar salah", "undo": "Urungkan",
+    "itemsCount": "{n} kata", "mistakeCount": "Salah ({n})", "retrySessionMistakes": "Ulangi yang salah ({n})", "practiceSavedMistakes": "Latih catatan salah ({n})", "graduateNotice": "{n} kata dari catatan salah dijawab benar.", "graduateAction": "Hapus dari catatan", "graduatedUndo": "{n} kata dihapus dari catatan salah.", "sharedLoaded": "Daftar dibagikan ({n})", "engineFallback": "Suara tidak tersedia. Beralih ke ketukan senyap.", "engineManualBeat": "Mode ketukan senyap aktif di Bantuan (?).", "modeSpeech": "Suara + Timer", "modeBeat": "Ketukan Senyap", "phaseRead": "Baca {k} / {total}", "phaseClue": "Kalimat petunjuk", "phaseWrite": "Tulis sekarang", "phasePaused": "Dijeda", "subSpeech": "Dengarkan baik-baik", "subBeat": "Ikuti ketukan", "subWrite": "Tulis di kertas", "markWrong": "Tandai salah", "markedWrong": "Salah", "speakAria": "Bacakan {w}", "copied": "Tautan disalin.", "sharedDone": "Panel berbagi dibuka.", "copyFailed": "Salin tautan di bawah secara manual.", "emptyWarn": "Tambahkan setidaknya satu kata.", "savedMine": "Disimpan ke daftar Anda.", "voiceAuto": "Otomatis", "clearedUndo": "Daftar kesalahan dihapus.", "listClearedUndo": "Daftar kata dihapus.", "listReplacedUndo": "Contoh dimuat.", "restored": "Dipulihkan."
   },
   "vi": {
     "name": "Tiếng Việt", "appTitle": "Đọc chính tả",
@@ -422,7 +543,8 @@ const localizedCore = {
     "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.", "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
     "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.", "moreApps": "Xem thêm ứng dụng của TaiOne ↗", "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
     "clear": "Xóa", "checkUpdate": "Kiểm tra và cài đặt bản cập nhật", "checking": "Đang kiểm tra…", "latest": "Bạn đang dùng phiên bản mới nhất.", "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.", "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
-    "setupHeading": "Danh sách từ", "startExam": "Bắt đầu đọc", "shareList": "Chia sẻ liên kết", "finishEarly": "Chấm bài", "reviewHeading": "Kiểm tra đáp án"
+    "setupHeading": "Danh sách từ", "samplesToggle": "Mẫu ▾", "intervalLabel": "Thời gian viết", "orderSeq": "Theo thứ tự", "orderShuffle": "Ngẫu nhiên", "startExam": "Bắt đầu đọc", "shareList": "Chia sẻ liên kết", "finishEarly": "Chấm bài", "prevWord": "Trước", "pause": "Tạm dừng", "resume": "Tiếp tục", "repeat": "Đọc lại", "nextWord": "Tiếp", "reviewHeading": "Kiểm tra đáp án", "restartExam": "Đọc lại từ đầu", "backSetup": "Sửa danh sách", "dangerTitle": "Sổ từ sai", "clearMistakes": "Xóa sổ từ sai", "undo": "Hoàn tác",
+    "itemsCount": "{n} từ", "mistakeCount": "Từ sai ({n})", "retrySessionMistakes": "Ôn từ sai lượt này ({n})", "practiceSavedMistakes": "Luyện sổ từ sai ({n})", "graduateNotice": "Đã viết đúng {n} từ trong sổ từ sai.", "graduateAction": "Xóa khỏi sổ sai", "graduatedUndo": "Đã xóa {n} từ khỏi sổ từ sai.", "sharedLoaded": "Đã tải danh sách chia sẻ ({n})", "engineFallback": "Không có giọng đọc. Đã chuyển sang nhịp im lặng.", "engineManualBeat": "Chế độ nhịp im lặng đang bật trong Hướng dẫn (?).", "modeSpeech": "Giọng đọc + Hẹn giờ", "modeBeat": "Nhịp im lặng", "phaseRead": "Đọc {k} / {total}", "phaseClue": "Câu gợi ý", "phaseWrite": "Viết ngay", "phasePaused": "Tạm dừng", "subSpeech": "Lắng nghe kỹ", "subBeat": "Viết theo nhịp", "subWrite": "Viết ra giấy", "markWrong": "Đánh dấu sai", "markedWrong": "Sai", "speakAria": "Đọc {w}", "copied": "Đã sao chép liên kết.", "sharedDone": "Đã mở bảng chia sẻ.", "copyFailed": "Hãy sao chép liên kết bên dưới.", "emptyWarn": "Hãy nhập ít nhất một từ.", "savedMine": "Đã lưu vào danh sách của bạn.", "voiceAuto": "Tự động", "clearedUndo": "Đã xóa sổ từ sai.", "listClearedUndo": "Đã xóa danh sách.", "listReplacedUndo": "Đã tải mẫu.", "restored": "Đã khôi phục."
   },
   "th": {
     "name": "ไทย", "appTitle": "ฝึกเขียนตามคำบอก",
@@ -434,7 +556,8 @@ const localizedCore = {
     "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต", "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
     "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย", "moreApps": "ดูแอปอื่นของ TaiOne ↗", "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
     "clear": "ล้าง", "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต", "checking": "กำลังตรวจสอบ…", "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว", "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป", "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
-    "setupHeading": "รายการคำศัพท์", "startExam": "เริ่มอ่าน", "shareList": "แชร์ลิงก์", "finishEarly": "ตรวจคำตอบ", "reviewHeading": "ตรวจคำตอบ"
+    "setupHeading": "รายการคำศัพท์", "samplesToggle": "ตัวอย่าง ▾", "intervalLabel": "เวลาเขียน", "orderSeq": "ตามลำดับ", "orderShuffle": "สุ่ม", "startExam": "เริ่มอ่าน", "shareList": "แชร์ลิงก์", "finishEarly": "ตรวจคำตอบ", "prevWord": "ก่อนหน้า", "pause": "พัก", "resume": "ต่อ", "repeat": "อ่านซ้ำ", "nextWord": "ถัดไป", "reviewHeading": "ตรวจคำตอบ", "restartExam": "อ่านอีกครั้ง", "backSetup": "แก้ไขรายการ", "dangerTitle": "สมุดคำผิด", "clearMistakes": "ล้างคำผิด", "undo": "เลิกทำ",
+    "itemsCount": "{n} คำ", "mistakeCount": "คำผิด ({n})", "retrySessionMistakes": "ทวนคำผิดรอบนี้ ({n})", "practiceSavedMistakes": "ฝึกสมุดคำผิด ({n})", "graduateNotice": "เขียนถูก {n} คำจากสมุดคำผิด", "graduateAction": "ลบออกจากคำผิด", "graduatedUndo": "ลบ {n} คำออกจากสมุดคำผิดแล้ว", "sharedLoaded": "โหลดรายการที่แชร์ ({n})", "engineFallback": "ไม่พบเสียงอ่าน เปลี่ยนเป็นโหมดจังหวะเงียบแล้ว", "engineManualBeat": "เปิดโหมดจังหวะเงียบไว้ในวิธีใช้ (?)", "modeSpeech": "เสียง + จับเวลา", "modeBeat": "จังหวะเงียบ", "phaseRead": "อ่านครั้งที่ {k} / {total}", "phaseClue": "ประโยคตัวอย่าง", "phaseWrite": "เขียนเลย", "phasePaused": "หยุดชั่วคราว", "subSpeech": "ตั้งใจฟัง", "subBeat": "เขียนตามจังหวะ", "subWrite": "เขียนลงกระดาษ", "markWrong": "ทำเครื่องหมายผิด", "markedWrong": "ผิด", "speakAria": "อ่าน {w}", "copied": "คัดลอกลิงก์แล้ว", "sharedDone": "เปิดหน้าต่างแชร์แล้ว", "copyFailed": "คัดลอกลิงก์ด้านล่างด้วยตนเอง", "emptyWarn": "กรุณาเพิ่มอย่างน้อย 1 คำ", "savedMine": "บันทึกลงรายการของคุณแล้ว", "voiceAuto": "อัตโนมัติ", "clearedUndo": "ล้างสมุดคำผิดแล้ว", "listClearedUndo": "ล้างรายการแล้ว", "listReplacedUndo": "โหลดตัวอย่างแล้ว", "restored": "กู้คืนแล้ว"
   }
 };
 

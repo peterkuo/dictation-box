@@ -24,6 +24,7 @@ test('dictation core helpers: parsing, clue masking, language detection and shar
   assert.equal(detectItemLang('library'), 'en');
   assert.equal(maskClue('銀行', '爸爸去銀行領錢'), '爸爸去＿＿領錢');
   assert.equal(maskClue('apple', 'I ate an Apple today.'), 'I ate an ______ today.');
+  assert.equal(maskClue('at', 'The cat sat on the mat at noon.'), 'The cat sat on the mat ______ noon.');
 
   const hash = encodeShareHash(items, { intervalSec: 15, repeats: 3, shuffle: true });
   assert.match(hash, /^[A-Za-z0-9_-]+$/);

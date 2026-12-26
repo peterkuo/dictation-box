@@ -231,14 +231,20 @@ h1 {
   white-space: nowrap;
 }
 
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
 .preset-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 .chip-btn {
-  min-height: 38px;
-  min-width: auto;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
   padding: 6px 12px;
   font-size: 0.86rem;
   border-radius: 999px;
@@ -252,14 +258,14 @@ h1 {
 
 textarea#wordInput {
   width: 100%;
-  min-height: 180px;
+  min-height: 156px;
   resize: vertical;
-  padding: 14px;
+  padding: 12px 14px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: #fdfbf5;
   color: var(--ink);
-  font: 1.05rem/1.75 var(--font-ui);
+  font: 1.04rem/1.7 var(--font-ui);
   letter-spacing: 0.01em;
 }
 textarea#wordInput:focus-visible {
@@ -618,6 +624,27 @@ textarea#wordInput:focus-visible {
   font-weight: 600;
   text-align: center;
 }
+.graduate-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f5f2e8;
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.btn-graduate {
+  min-height: var(--tap-min);
+  padding: 6px 12px;
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
 
 .answer-grid {
   display: grid;
@@ -659,8 +686,8 @@ textarea#wordInput:focus-visible {
   gap: 6px;
 }
 .card-speak {
-  min-width: 38px;
-  min-height: 38px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -669,9 +696,9 @@ textarea#wordInput:focus-visible {
   border-color: var(--line);
 }
 .mark-btn {
-  min-width: 44px;
-  min-height: 38px;
-  padding: 4px 10px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 4px 12px;
   font-size: 0.82rem;
   font-weight: 700;
   border-radius: 999px;
@@ -738,11 +765,11 @@ textarea#wordInput:focus-visible {
   display: block;
   width: 100%;
   padding: 12px 10px 10px;
-  font-family: var(--font-ui);
-  font-size: clamp(1.75rem, 6vw, 2.3rem);
+  font-family: 'Verdana', 'Tahoma', var(--font-ui);
+  font-size: clamp(1.65rem, 5.5vw, 2.2rem);
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   color: var(--ink);
   overflow-wrap: anywhere;
   user-select: text;
@@ -776,23 +803,37 @@ textarea#wordInput:focus-visible {
   gap: 8px;
 }
 
-/* Toast (never shifts layout) */
+/* Toast (Top Layer via popover="manual", never shifts layout) */
 .toast {
   position: fixed;
-  left: 50%;
-  bottom: max(22px, env(safe-area-inset-bottom));
+  margin: 0;
+  border: 0;
+  inset: auto auto max(22px, env(safe-area-inset-bottom)) 50%;
   transform: translateX(-50%);
-  max-width: min(92vw, 24rem);
-  padding: 10px 16px;
+  max-width: min(92vw, 26rem);
+  padding: 8px 14px;
   border-radius: 999px;
   background: var(--ink);
   color: #fffdf7;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  text-align: center;
-  box-shadow: 0 6px 20px rgba(36, 48, 42, 0.22);
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(36, 48, 42, 0.24);
   z-index: 40;
+}
+.toast-undo {
+  min-height: 36px;
+  min-width: auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.16);
+  border: 1px solid rgba(255, 253, 247, 0.45);
+  color: #fffdf7;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* Dialog */
@@ -857,10 +898,31 @@ p { margin: 0.3rem 0 0.7rem; font-size: 0.93rem; line-height: 1.55; }
 }
 .pref-buttons button {
   flex: 1 0 auto;
-  min-height: 42px;
-  font-size: 0.88rem;
+  min-height: var(--tap-min);
+  font-size: 0.9rem;
   border-color: var(--line);
   background: var(--surface-alt);
+}
+.danger-zone {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.danger-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.btn-danger-subtle {
+  align-self: flex-start;
+  min-height: var(--tap-min);
+  font-size: 0.88rem;
+  background: var(--surface);
+  border-color: #deb8ab;
+  color: var(--vermilion);
 }
 .undo-row {
   display: flex;
@@ -948,14 +1010,24 @@ footer {
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.82rem; }
 
 @media (max-width: 560px) {
-  .secondary-actions { grid-template-columns: 1fr; }
+  main { gap: 10px; }
+  .topbar { flex-wrap: nowrap; gap: 6px; padding-bottom: 8px; }
+  .brand-line { flex-direction: column; gap: 0; }
+  #appTitle { font-size: 1.05rem; line-height: 1.25; }
+  .meta-line { font-size: 0.74rem; line-height: 1.2; }
+  #language { min-width: 0; max-width: 7.2rem; font-size: 0.86rem; padding-inline: 8px; }
+  .panel { padding: 12px; gap: 10px; }
+  .subtitle { font-size: 0.84rem; margin-top: 2px; }
+  textarea#wordInput { min-height: 112px; padding: 10px 12px; font-size: 0.98rem; line-height: 1.6; }
+  .control-strip { flex-wrap: nowrap; gap: 6px; }
+  .stepper { gap: 6px; flex-wrap: nowrap; }
+  .stepper-label { font-size: 0.82rem; white-space: nowrap; }
+  .stepper-controls output { min-width: 2.8rem; }
+  .toggle-pill { padding: 8px 10px; font-size: 0.84rem; white-space: nowrap; }
+  .btn-primary { min-height: 50px; }
+  .btn-secondary { font-size: 0.88rem; padding: 8px; }
   .exam-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .score-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .control-strip { flex-direction: column; align-items: stretch; }
-  .stepper { justify-content: space-between; }
-  .toggle-pill { justify-content: center; }
-  .top-controls { width: 100%; justify-content: space-between; }
-  #language { flex: 1; max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

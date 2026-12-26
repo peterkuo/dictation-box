@@ -2,8 +2,8 @@
 
 ## 專案狀態
 
-- 版本：`v001 · Beta`（`version.js` 維持 `const RELEASE = 'v001';`）
-- 狀態：核心功能、18 語系字典、離線單檔 `offline.html`、Service Worker 雙快取隔離、專屬幾何教具圖示已實作完成；準備進行發布前驗收、本機提交、GitHub 公開倉與 Pages 發布、投遞箱排入公開目錄。
+- 版本：`v002 · Beta`（`version.js` 維持 `const RELEASE = 'v002';`）
+- 狀態：已於 2026-12-26 完成 `docs/REVIEW.md`（原評分 82）全部 Top 3 與 5 項關鍵 Bug 修繕、重建 `offline.html`，並通過全套單元測試、`stability-lint`（0 error / 0 warn）與 `stability-smoke`（5/5 gates）。
 - 目標對象與裝置：台灣國小一～六年級與陪讀家長／老師；全裝置支援（行動裝置直握優先，桌面支援鍵盤快捷鍵）。
 
 ## 施工前查核與適用條件
@@ -53,7 +53,13 @@ node tools/preview.mjs
 
 ## 已測項目與結果、實機待測項目
 
-- 自動測試與無頭煙霧測試（2026-12-25）：
+- **v002 · Beta 修繕與驗證（2026-12-26，依 `docs/REVIEW.md`）**：
+  - 手機首屏一屏化（`style.css`、`index.html`、`app.js`）：單列 `.topbar`（`#language` 不換行）、`.secondary-actions` 維持雙欄並排、`.control-strip` 緊湊單列、`#engineStatus` 語音正常時隱藏、`.preset-bar` 有題庫時折疊為「套用範例 ▾」；全面落實 44px 觸控熱區（R100）。
+  - 防誤觸 Undo 與 Top Layer Toast（R098、R099）：`#toast` 改為 `popover="manual"` 並內建「復原」按鈕；清空題庫、套用範例、清空錯字本、移出錯字本皆支援 5 秒一鍵 Undo。
+  - 核心邏輯修繕：`maskClue()` 對英文單字加上 `\b` 詞邊界防誤遮罩；`#q=` 分享連結暫存 `ownPrefs` 並在 `#dismissShared` 完整還原；錯字本不誤刪歷史紀錄、答對錯字本題目提供一鍵「移出錯字本」、區分「重考本場錯字」與「練習歷史錯字」文案與樣式；第一題停用 `#prevWord`；修正朗讀中暫停再恢復重唸當題並延長 TTS 逾時下限至 `5500ms`。
+  - 18 語系整合與「？」危險區隔離：將 `app.js` 原本 3 語系 `uiText` 全部併入 `locales.js` 18 語系字典；`#helpDialog` 將 `#clearMistakes` 獨立移至 `.danger-zone` 與 `#testAudio` 分離。
+  - 測試結果：`node --test tools/verify.mjs` 18/18 PASS、`stability-lint.mjs dictation-box` PASS（0 error, 0 warn）、`stability-smoke.mjs dictation-box` PASS（5/5 gates）。
+- 自動測試與無頭煙霧測試（2026-12-25，v001）：
   - `node --test tools/verify.mjs`：18/18 PASS（含題庫解析、破音字遮罩、URL `#q=` 往返、18 語系、離線單檔白名單、SW 雙快取、R042、GoatCounter 隔離、歷史版本封存、無孤兒控件）。
   - `node tools/stability-lint.mjs dictation-box --strict`：PASS（0 error, 0 warn）。
   - `node tools/knowledge-check.mjs dictation-box`：PASS（0 error, 0 warn）。
